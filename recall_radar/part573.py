@@ -27,6 +27,7 @@ class Supplier:
     name: str
     address: str = ""
     country: str = ""
+    tier: str = ""  # "Tier 1" / "Tier 2" when the form says (2025+ layout)
 
 
 @dataclass
@@ -49,6 +50,58 @@ def _block(text: str, start_label: str) -> str:
     return rest[: end.start()] if end else rest
 
 
+_BLANK = {"", "NR", "N/A", "NA"}
+
+
+def _layout_2015(text: str) -> list[Supplier]:
+    """2015-2024 form: 'Supplier Identification :' then 'Component Manufacturer'
+    with 'Name :', 'Address :', 'Country :' lines."""
+    found = []
+    for chunk in re.split(r"Component Manufacturer", _block(text, "Supplier Identification"))[1:]:
+        name = re.search(r"Name\s*:[ \t]*(\S.*)", chunk)
+        addr = re.search(r"Address\s*:\s*(.+?)(?=\n\s*Country\s*:|\Z)", chunk, re.S)
+        country = re.search(r"Country\s*:[ \t]*(\S.*)", chunk)
+        if name and name.group(1).strip() not in _BLANK:
+            found.append(Supplier(
+                name=name.group(1).strip(),
+                address=" ".join(addr.group(1).split()) if addr else "",
+                country=country.group(1).strip() if country else "",
+            ))
+    return found
+
+
+_LAYOUT_2025 = re.compile(
+    r"^\s*Component Manufacturer\s*\n"
+    r"(?P<fields>(?:\s*(?:Tier of Supplier|Supplier Type)\s*:[^\n]*\n)*)"
+    r"\s*Name\s*:[ \t]*(?P<name>[^\n]*)",
+    re.M,
+)
+
+
+def _layout_2025(text: str) -> list[Supplier]:
+    """2025+ form: 'Component Manufacturer' then optional 'Tier of Supplier:'
+    and 'Supplier Type:' lines, then 'Name: X' (sometimes left blank)."""
+    found = []
+    for m in _LAYOUT_2025.finditer(text):
+        name = m.group("name").strip()
+        if name in _BLANK or name.lower().startswith("component name"):
+            continue
+        tier = re.search(r"Tier of Supplier\s*:[ \t]*(\S[^\n]*)", m.group("fields"))
+        found.append(Supplier(name=name, tier=tier.group(1).strip() if tier else ""))
+    return found
+
+
+def _layout_inline(text: str) -> list[Supplier]:
+    """Some filings write 'Component Manufacturer: TK Holdings, Inc. • Address: ...'
+    on one (wrapped) line. Keep each distinct name once."""
+    names: list[str] = []
+    for m in re.finditer(r"Component Manufacturer\s*:\s*(.+?)\s*(?:•|Address\s*:|\n\s*\n)", text, re.S):
+        name = " ".join(m.group(1).split())
+        if name not in _BLANK and name not in names:
+            names.append(name)
+    return [Supplier(name=n) for n in names]
+
+
 def parse(text: str) -> Part573:
     out = Part573()
     m = re.search(r"NHTSA Recall No\.\s*:\s*(\S+)", text)
@@ -56,18 +109,7 @@ def parse(text: str) -> Part573:
     m = re.search(r"Manufacturer Name\s*:\s*(.+)", text)
     out.manufacturer = m.group(1).strip() if m else ""
 
-    sup = _block(text, "Supplier Identification")
-    # A report can list several component manufacturers.
-    for chunk in re.split(r"Component Manufacturer", sup)[1:]:
-        name = re.search(r"Name\s*:\s*(.+)", chunk)
-        addr = re.search(r"Address\s*:\s*(.+?)(?=\n\s*Country\s*:|\Z)", chunk, re.S)
-        country = re.search(r"Country\s*:\s*(.+)", chunk)
-        if name and name.group(1).strip() not in ("", "NR"):
-            out.suppliers.append(Supplier(
-                name=name.group(1).strip(),
-                address=" ".join(addr.group(1).split()) if addr else "",
-                country=country.group(1).strip() if country else "",
-            ))
+    out.suppliers = _layout_2015(text) or _layout_2025(text) or _layout_inline(text)
 
     chron = re.search(r"^\s*Chronology\s*:(.+?)(?=^\s*Description of Remedy\s*:|\Z)", text, re.M | re.S)
     if chron:

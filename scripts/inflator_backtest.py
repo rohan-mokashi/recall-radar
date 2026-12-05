@@ -53,7 +53,7 @@ def fetch(limit: int | None) -> None:
         if limit and i >= limit:
             break
         row = {**c, "makes": ";".join(sorted(c["makes"])), "investigations": "",
-               "supplier": "", "supplier_country": "", "all_suppliers": "",
+               "supplier": "", "supplier_country": "", "supplier_tier": "", "all_suppliers": "",
                "report_file": "", "reports_available": 0, "status": ""}
         try:
             rec = cached_record(campno)
@@ -79,6 +79,7 @@ def fetch(limit: int | None) -> None:
             if parsed.suppliers:
                 row["supplier"] = parsed.suppliers[0].name
                 row["supplier_country"] = parsed.suppliers[0].country
+                row["supplier_tier"] = parsed.suppliers[0].tier
                 row["all_suppliers"] = " | ".join(s.name for s in parsed.suppliers)
                 row["report_file"] = doc["fileName"]
                 row["status"] = "ok"
@@ -123,6 +124,21 @@ def analyse() -> None:
     # labelled "via investigation" so it is never mistaken for a report field.
     investigation_supplier = {"EA16003": "ARC Automotive", "EA15001": "Takata", "PE14016": "Takata"}
 
+    # Manual reviews (a person or Claude read the report). Kept only if the
+    # quote appears word for word in the cited report.
+    from recall_radar.fetch import REPORTS
+    from recall_radar.llm_extract import quote_found
+    reviews = {}
+    review_file = ROOT / "data" / "manual" / "supplier_reviews.csv"
+    if review_file.exists():
+        with open(review_file, encoding="utf-8") as f:
+            for rv in csv.DictReader(f):
+                txt = (REPORTS / rv["report_file"]).with_suffix(".txt")
+                if txt.exists() and quote_found(rv["quote"], txt.read_text(encoding="utf-8", errors="replace")):
+                    reviews[rv["campno"]] = rv
+                else:
+                    print(f"REJECTED review {rv['campno']}: quote not found in {rv['report_file']}")
+
     events = []  # (date, supplier, carmaker, campno)
     unknown = []
     source_counts = defaultdict(int)
@@ -131,6 +147,8 @@ def analyse() -> None:
         sup, source = names.supplier(r["supplier"]), "573 report"
         if not sup and filer_is_supplier:
             sup, source = names.supplier(r["filer"]), "supplier filed the recall"
+        if not sup and r["campno"] in reviews:
+            sup, source = names.supplier(reviews[r["campno"]]["supplier"]), "manual review"
         if not sup:
             for inv in r["investigations"].split(";"):
                 if inv in investigation_supplier:

@@ -28,8 +28,17 @@ build; explain decisions in plain language and keep steps small.
 - `scripts/inflator_backtest.py`: backtest on airbag-inflator recalls
   (`fetch`, then `analyse`); results in `docs/backtest-inflators.md`.
 - `tests/`: tests with real report text in `tests/fixtures/`.
-- Newer (2025+) reports often omit "Supplier Identification" and name the
-  supplier only in the chronology; text rules miss these.
+- Newer (2025+) reports use a "Component Manufacturer / Tier of Supplier /
+  Name:" layout (handled); a few name the supplier only in the chronology.
+- `data/manual/supplier_reviews.csv`: suppliers read by hand; each row's quote
+  must appear verbatim in the report or `analyse` drops it.
+- `scripts/export_site_data.py`: writes `site/data/recall-radar.json`; fails
+  if a case-study quote is not found word for word in its report.
+- `site/`: Next.js static site (`npm run build` → `site/out/`). Live at
+  https://recall-radar-virid.vercel.app (Vercel Hobby, project `recall-radar`).
+  Deploy: copy `site/out` to a folder named `recall-radar`, then
+  `npx.cmd vercel deploy <folder> --prod --yes` (use `npx.cmd`: PowerShell
+  blocks `npx.ps1` on this machine).
 - `data/raw/`: downloads; git-ignored, re-creatable.
 - `docs/`: findings and decisions.
 
@@ -45,4 +54,9 @@ build; explain decisions in plain language and keep steps small.
 - British spelling in user-facing text.
 
 ## Run
-Python 3.12+. Tests: `python tests/test_part573.py` with the repo on `PYTHONPATH`.
+Python 3.12+ in `.venv` (made with `uv venv`; deps in `pyproject.toml`).
+Tests: `.venv\Scripts\python.exe tests\test_part573.py` (and `test_llm_guard.py`)
+with the repo on `PYTHONPATH`.
+Claude step: `scripts/llm_suppliers.py --dry-run` first; a real run needs
+`--budget-usd`. Every call is logged to `data/processed/claude_usage.csv`.
+Claude may only add a supplier whose quote appears verbatim in the report.
