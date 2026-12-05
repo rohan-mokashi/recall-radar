@@ -1,6 +1,6 @@
 """The daily agent's decision rules, tested offline (no NHTSA or Telegram calls)."""
 
-from recall_radar import names
+from recall_radar import names, notify
 from recall_radar.watch import areas, find_exposure, memo_html
 
 
@@ -70,10 +70,19 @@ def test_memo_cites_sources():
     assert "&lt;Ltd&gt;" in text and "<Ltd>" not in text                 # names are escaped for Telegram
 
 
+def test_clean_token():
+    fake = "123456789:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    for raw in (fake, f" {fake}\n", f'"{fake}"', f"bot{fake}", fake[:20] + "\n" + fake[20:]):
+        assert notify.clean_token(raw) == fake, raw
+    assert notify.TOKEN_SHAPE.match(fake)
+    assert not notify.TOKEN_SHAPE.match("123456789")
+
+
 if __name__ == "__main__":
     test_names()
     test_in_house()
     test_areas()
     test_exposure()
     test_memo_cites_sources()
+    test_clean_token()
     print("ok")
