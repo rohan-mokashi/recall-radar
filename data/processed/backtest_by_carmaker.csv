@@ -1,0 +1,34 @@
+supplier,carmaker,first_recall,first_campaign,earlier_signal,earlier_signal_by,earlier_campaign,lead_days
+Takata,BMW,20130502,13V172000,20130411,(supplier's own recall),13E017000,21
+Takata,Daimler Trucks,20150610,15V361000,20130411,(supplier's own recall),13E017000,790
+Takata,FCA / Stellantis,20141203,14V770000,20130411,(supplier's own recall),13E017000,601
+Takata,Ferrari,20160523,16V341000,20130411,(supplier's own recall),13E017000,1138
+Takata,Ford,20141212,14V787000,20130411,(supplier's own recall),13E017000,610
+Takata,GM,20150528,15V324000,20130411,(supplier's own recall),13E017000,777
+Takata,Honda,20140620,14V353000,20130411,(supplier's own recall),13E017000,435
+Takata,Jaguar Land Rover,20160527,16V373000,20130411,(supplier's own recall),13E017000,1142
+Takata,Karma,20170106,17V004000,20130411,(supplier's own recall),13E017000,1366
+Takata,Mazda,20160701,16V499000,20130411,(supplier's own recall),13E017000,1177
+Takata,McLaren,20170109,17V005000,20130411,(supplier's own recall),13E017000,1369
+Takata,Mercedes-Benz / Daimler Vans,20160210,16V077000,20130411,(supplier's own recall),13E017000,1035
+Takata,Mitsubishi,20160523,16V334000,20130411,(supplier's own recall),13E017000,1138
+Takata,Nissan,20150417,15V226000,20130411,(supplier's own recall),13E017000,736
+Takata,Subaru,20141201,14V763000,20130411,(supplier's own recall),13E017000,599
+Takata,Tesla,20170110,17V023000,20130411,(supplier's own recall),13E017000,1370
+Takata,Toyota,20150513,15V284000,20130411,(supplier's own recall),13E017000,762
+Takata,Volkswagen Group,20160128,16V045000,20130411,(supplier's own recall),13E017000,1022
+Joyson Safety Systems,FCA / Stellantis,20210812,21E074000,20210701,GM,21V504000,42
+Joyson Safety Systems,GM,20210701,21V504000,,,,
+Joyson Safety Systems,Volkswagen Group,20220727,22V543000,20210701,GM,21V504000,391
+ARC Automotive,Ford,20170828,17V529000,,,,
+ARC Automotive,GM,20190116,19V019000,20170828,Ford,17V529000,506
+ARC Automotive,Hyundai,20260514,26V307000,20170828,Ford,17V529000,3181
+Autoliv,BMW,20240424,24V288000,20210930,Volvo,21V766000,937
+Autoliv,GM,20230920,23V674000,20210930,Volvo,21V766000,720
+Autoliv,Volvo,20210930,21V766000,,,,
+ZF-TRW,Volkswagen Group,20180613,18V406000,,,,
+ZF-TRW,Volvo,20201104,20V681000,20180613,Volkswagen Group,18V406000,875
+New Leaf,BMW,20240703,24V513000,,,,
+Daimler Vans USA,Forest River,20160503,16V267000,,,,
+ADESA Lexington,Volkswagen Group,20191204,19V862000,,,,
+Volkswagen de México,Volkswagen Group,20201216,20V785000,,,,
