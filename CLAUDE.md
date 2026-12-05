@@ -4,8 +4,8 @@ When a vehicle recall names a defective part, find the supplier behind it and
 which other carmakers and models are exposed to the same supplier and part.
 Output: a short, cited exposure memo.
 
-Owner: Rohan (strategy consultant, 7 years in automotive). He is learning to
-build; explain decisions in plain language and keep steps small.
+Owner: Rohan (strategy consultant, 7 years in automotive). Explain decisions
+in plain language and keep steps small.
 
 ## Data sources (all public, US only, no key)
 - Bulk recalls: `https://static.nhtsa.gov/odi/ffdd/rcl/FLAT_RCL_POST_2010.zip`
