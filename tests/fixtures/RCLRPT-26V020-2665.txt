@@ -1,0 +1,262 @@
+                     Part 573 Safety Recall Report                   OMB Control No.:2127-0004
+
+                         Manufacturer Name: Forest River, Inc.            26V020
+                            Submission Date: Jan 19, 2026
+U.S. Department           NHTSA Recall No.: 26V020
+of Transportation
+                     Manufacturer Recall No.: 51-2017
+National Highway
+Traffic Safety
+Administration
+
+Manufacturer Information                                Population
+
+Manufacturer Name: Forest River, Inc.                   Total number of potentially involved: 515
+                                                         Estimated percentage with defect: 100%
+           Address: 55470 CR 1
+
+                                P.O. Box 3030
+                                Elkhart IN, 46515-3030
+
+Vehicle Information
+
+                    Vehicle 1: 2025-2026 FOREST RIVER WORK AND PLAY
+            Product Category: Trailers
+
+                Product Type: Recreational Trailers
+            Fuel / Propulsion:
+            Production Dates: Jul 10, 2024 - Jan 13, 2026
+Number of potentially involved: 59
+      Descriptive Information:
+
+The scope was determined using purchasing records from the vendor.
+
+                    Vehicle 2: 2023-2024 FOREST RIVER WORK AND PLAY
+            Product Category: Trailers
+
+                Product Type: Recreational Trailers
+            Fuel / Propulsion:
+            Production Dates: Nov 21, 2022 - Sep 27, 2024
+Number of potentially involved: 55
+      Descriptive Information:
+
+The scope was determined using purchasing records from the vendor.
+
+        Vehicle 3: 2024-2026 FOREST RIVER INC. EAST TO WEST TAKODA
+Product Category:
+
+     The information contained in this report was submitted pursuant to 49 CFR § 573
+Part 573 Safety Recall Report                                                      Page 2 of 6
+
+                Product Type: Recreational Trailers                        26V020
+             Fuel / Propulsion:
+            Production Dates: Sep 07, 2023 - Nov 25, 2025
+Number of potentially involved: 115
+       Descriptive Information:
+
+The scope was determined using purchasing records from the vendor.
+
+                    Vehicle 4: 2025-2026 FOREST RIVER INC. SHASTA PHOENIX
+            Product Category:
+
+                Product Type: Recreational Trailers
+            Fuel / Propulsion:
+            Production Dates: Oct 04, 2024 - Aug 28, 2025
+Number of potentially involved: 13
+      Descriptive Information:
+
+The scope was determined using purchasing records from the vendor.
+
+                    Vehicle 5: 2023-2025 FOREST RIVER RIVERSTONE
+            Product Category: Trailers
+
+                Product Type: Recreational Trailers
+            Fuel / Propulsion:
+            Production Dates: Dec 07, 2022 - Jun 19, 2025
+Number of potentially involved: 89
+      Descriptive Information:
+
+The scope was determined using purchasing records from the vendor.
+
+                    Vehicle 6: 2025-2026 FOREST RIVER INC. COACHMEN ADRENALINE
+            Product Category:
+
+                Product Type: Recreational Trailers
+            Fuel / Propulsion:
+            Production Dates: Jul 31, 2024 - Dec 22, 2025
+Number of potentially involved: 51
+      Descriptive Information:
+
+                   The information contained in this report was submitted pursuant to 49 CFR § 573
+Part 573 Safety Recall Report                                                                 Page 3 of 6
+
+The scope was determined using purchasing records from the vendor.                    26V020
+
+                    Vehicle 7: 2022-2024 COACHMEN ADRENALINE
+            Product Category: Trailers
+
+                Product Type: Recreational Trailers
+            Fuel / Propulsion:
+            Production Dates: Aug 18, 2022 - Jun 04, 2024
+Number of potentially involved: 52
+      Descriptive Information:
+
+The scope was determined using purchasing records from the vendor.
+
+                    Vehicle 8: 2025-2026 FOREST RIVER INC. COACHMEN CHAPARRAL
+            Product Category:
+
+                Product Type: Recreational Trailers
+            Fuel / Propulsion:
+            Production Dates: Jul 26, 2024 - Aug 28, 2025
+Number of potentially involved: 60
+      Descriptive Information:
+
+The scope was determined using purchasing records from the vendor.
+
+                    Vehicle 9: 2024-2024 COACHMEN CHAPARRAL
+            Product Category: Trailers
+
+                Product Type: Recreational Trailers
+            Fuel / Propulsion:
+            Production Dates: Jul 22, 2024 - Jul 22, 2024
+Number of potentially involved: 1
+      Descriptive Information:
+
+The scope was determined using purchasing records from the vendor.
+
+      Vehicle 10: 2025-2025 FOREST RIVER CEDAR CREEK
+Product Category: Trailers
+
+     The information contained in this report was submitted pursuant to 49 CFR § 573
+Part 573 Safety Recall Report                                                            Page 4 of 6
+
+                Product Type: Recreational Trailers                              26V020
+             Fuel / Propulsion:
+            Production Dates: Oct 11, 2024 - Mar 28, 2025
+Number of potentially involved: 20
+       Descriptive Information:
+
+The scope was determined using purchasing records from the vendor.
+
+Defect / Noncompliance Description
+
+Description of the defect or noncompliance:
+
+It has been determined that a design issue exists which may allow a 3000 series Hidden Hinge Door to
+experience a structural failure, particularly when additional dynamic or unanticipated forces are applied
+during loading or unloading.
+
+FMVSS1:
+FMVSS2:
+Description of the safety risk, including crash, fire, death, injury:
+
+Under certain conditions during loading or unloading of power sport vehicles into the garage area, the
+door core may disengage from the ramp door frame extrusion leading to an increased risk of personal
+injury.
+
+Description of the cause:
+
+Design issue in considering additional dynamic forces during loading or unloading of powered sports
+vehicles.
+
+Identification of any warning that can occur:
+
+None
+
+Component Manufacturer
+
+The information contained in this report was submitted pursuant to 49 CFR § 573
+Part 573 Safety Recall Report          Page 5 of 6
+
+                               26V020
+
+         Tier of Supplier: Tier 1
+          Supplier Type: OEM
+                  Name: Lippert
+                Address: 2020 Blakesley Pkwy
+
+                                       Bristol IN, 46507
+
+                Country: United States
+
+Involved Components
+
+     Component Name 1: Lippert 3000 Series Hidden Hinge Ramp Door
+ Component Description: Lippert 3000 Series Hidden Hinge Ramp Door
+Component Part Number: N/A
+
+Chronology
+
+On Thursday January 15, 2026, Forest River’s Office of Corporate Compliance (“OCC”) received a
+notice of defect from Lippert Components regarding the 3000 series hidden hinge ramp door.
+
+On Monday January 19, 2026, Forest River was able to determine the vehicles affected in the scope by
+using purchasing records supplied by Lippert.
+
+Related NHTSA Recall Number: 26E002
+
+Description of Remedy
+
+Remedy Type: Repair
+
+Consumer Advisories: Do Not Drive Park Outside
+Description of remedy program:
+
+will need to perform the remedy to add 3 support brackets to the ramp door to prevent the core from
+separating from the door frame.
+What is the Forest River Customer Service Phone Number?
+Coachmen Adrenaline & Work and Play (574) 825-6302
+Riverstone (260) 593-4028
+East to West Takoda (574) 264-6664
+Cedar Creek (260) 593-4000
+Coachmen Chapparal & Shasta Pheonix (574) 825-7101
+
+                    The information contained in this report was submitted pursuant to 49 CFR § 573
+Part 573 Safety Recall Report                                                            Page 6 of 6
+
+                                                                                 26V020
+
+If you have already paid for a repair that is within the scope of this defect under recall, you still need to
+have this recall inspected and/or performed to ensure the correct parts and procedures were utilized.
+Additionally, you may be eligible for a refund of previously paid repairs. Refunds will only be provided
+for within the scope of this defect under recall.
+Please send the service invoice to the following address:
+
+Forest River, Inc.
+423 N Main St.
+Middlebury, IN 46540
+
+How remedy component differs from recalled component:
+
+As per Lippert’s Recall 26E-002, the remedy utilizes the original door provided and adds three support
+brackets to the ramp door to prevent the core from separating from the door frame.
+
+Identify how/when recall condition was corrected in production:
+
+As per Lippert’s Recall 26E-002, the addition of three support brackets will be added to the current
+production.
+
+Reimbursement Plan
+
+Manufacturer used general reimbursement plan on file.
+
+Recall Schedule
+
+Description of recall schedule:
+
+Forest River has the utmost urgency in our recalls. Forest River will send suspected VIN numbers to
+our third party vendor that is licensed to pull data on the current owner of the vehicles (as needed) once
+a formal NHTSA I.D. is provided. Forest River intends on pushing the mailing out as soon as NHTSA
+provides any correction(s) and an Acknowledgement Letter.
+
+Planned Dealer Notification Date: Feb 28, 2026 - Feb 28, 2026  No Dealers
+
+Planned Interim Owner Notification Date:                       No Owners
+
+Planned Remedy Owner Notification Date: Feb 28, 2026 - Feb 28, 2026 Phased Recall
+
+Date when VIN will be searchable:
+
+The information contained in this report was submitted pursuant to 49 CFR § 573
+

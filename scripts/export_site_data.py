@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from recall_radar import names  # noqa: E402
+from recall_radar.names import nice  # noqa: E402
 from recall_radar.fetch import REPORTS, cached_record  # noqa: E402
 from recall_radar.llm_extract import quote_found  # noqa: E402
 from recall_radar.nhtsa_flat import iter_rows  # noqa: E402
@@ -28,16 +29,6 @@ from recall_radar.nhtsa_flat import iter_rows  # noqa: E402
 PROC = ROOT / "data" / "processed"
 OUT = ROOT / "site" / "data" / "recall-radar.json"
 
-# The bulk file is all capitals; title case suits names, except these.
-KEEP_CAPS = {"GMC", "BMW", "MINI", "RAM", "FCA", "USA", "LLC", "TRW", "ZF", "ARC",
-             "SRX", "XT5", "XT6", "CTS", "ATS", "MDX", "RDX", "TLX", "ILX", "NSX", "GT",
-             "MKZ", "MKC", "MKX", "MKT", "UX", "NX", "RX", "GX", "LX", "ES", "IS", "GS",
-             "HHR", "SSR", "SUV", "RV", "EV"}
-
-
-def nice(text: str) -> str:
-    """Title-case an all-capitals name but keep acronyms such as GMC and BMW."""
-    return " ".join(w if w in KEEP_CAPS else w.title() for w in text.split())
 
 INVESTIGATION_SUPPLIER = {"EA16003": "ARC Automotive", "EA15001": "Takata", "PE14016": "Takata"}
 

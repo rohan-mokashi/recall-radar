@@ -1,0 +1,49 @@
+name: Daily recall check
+
+# Every day: check NHTSA for new recalls, read their Part 573 reports for the
+# supplier, send exposure alerts to Telegram (Mondays: weekly summary), and
+# save what was learned in data/state/.
+on:
+  schedule:
+    - cron: "30 11 * * *"      # 11:30 UTC, after NHTSA's morning refresh
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: recall-radar-state    # never run alongside the backfill
+  cancel-in-progress: false
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pdftotext
+        run: sudo apt-get update -q && sudo apt-get install -y -q poppler-utils
+      - name: Tests
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: |
+          python tests/test_watch.py
+          python tests/test_part573.py
+          python tests/test_part573_layouts.py
+      - name: Check new recalls
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python scripts/agent.py daily
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/state
+          git diff --cached --quiet || git commit -q -m "Daily recall check $(date -u +%F)"
+          git pull -q --rebase
+          git push -q

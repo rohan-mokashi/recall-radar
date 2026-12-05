@@ -39,6 +39,14 @@ in plain language and keep steps small.
   Deploy: copy `site/out` to a folder named `recall-radar`, then
   `npx.cmd vercel deploy <folder> --prod --yes` (use `npx.cmd`: PowerShell
   blocks `npx.ps1` on this machine).
+- Daily agent: `recall_radar/watch.py` (logic), `recall_radar/notify.py`
+  (Telegram), `scripts/agent.py` (`seed`, `daily [--dry-run]`, `backfill Y1 Y2`).
+  Runs on GitHub Actions: `.github/workflows/daily.yml` (11:30 UTC) and
+  `backfill.yml` (manual). State in `data/state/*.csv`, committed by the
+  workflows. Exposure = same supplier, same NHTSA part area, other carmaker.
+  Max 5 alerts per run; Monday digest. Secrets: `TELEGRAM_BOT_TOKEN`,
+  `TELEGRAM_CHAT_ID` (set by Rohan with `gh secret set`, never in chat).
+  Local test runs must set `RECALL_RADAR_STATE` to a scratch folder.
 - `data/raw/`: downloads; git-ignored, re-creatable.
 - `docs/`: findings and decisions.
 

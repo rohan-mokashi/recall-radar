@@ -1,0 +1,59 @@
+"""Recall Radar daily agent.
+
+    python scripts/agent.py seed                 # start history from the airbag results
+    python scripts/agent.py daily --dry-run      # check new recalls, print messages
+    python scripts/agent.py daily                # same, and send to Telegram
+    python scripts/agent.py backfill 2023 2026   # build supplier history (sends nothing)
+
+Runs on GitHub Actions (.github/workflows/). State is in data/state/.
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from recall_radar import notify, watch  # noqa: E402
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("seed")
+    d = sub.add_parser("daily")
+    d.add_argument("--dry-run", action="store_true", help="print messages instead of sending")
+    d.add_argument("--max", type=int, default=None, help="check at most this many recalls")
+    d.add_argument("--today", default=None, help="pretend today is YYYY-MM-DD (testing)")
+    b = sub.add_parser("backfill")
+    b.add_argument("first_year", type=int)
+    b.add_argument("last_year", type=int)
+    b.add_argument("--max-minutes", type=float, default=330)
+    args = ap.parse_args()
+
+    today = datetime.now(timezone.utc).date()
+    if args.cmd == "seed":
+        n = watch.seed_from_site(ROOT / "site" / "data" / "recall-radar.json", today)
+        print(f"seeded {n} airbag recalls")
+    elif args.cmd == "daily":
+        if args.today:
+            today = date.fromisoformat(args.today)
+        if args.dry_run:
+            send = notify.print_message
+        elif notify.configured():
+            send = notify.send_telegram
+        else:
+            print("Telegram is not configured (TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID); use --dry-run")
+            return 2
+        print(watch.run_daily(today, send, max_recalls=args.max))
+    elif args.cmd == "backfill":
+        print(watch.run_backfill(args.first_year, args.last_year, today, args.max_minutes))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

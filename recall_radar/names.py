@@ -24,6 +24,53 @@ SUPPLIER_RULES = [
     ("Toyoda Gosei", r"toyoda\s*gosei"),
 ]
 
+# Other large parts suppliers, for recalls of any component (the daily agent).
+# Kept narrow on purpose: a wrong merge would invent an exposure link.
+GENERAL_SUPPLIER_RULES = [
+    ("Hyundai Mobis", r"\bmobis\b"),
+    ("Mitsubishi Electric", r"mitsubishi electric"),
+    ("Bosch", r"\bbosch\b"),
+    ("Continental", r"\bcontinental\b(?!\s+structural)"),
+    ("Denso", r"\bdenso\b"),
+    ("Aisin", r"\baisin\b"),
+    ("Magna", r"\bmagna\b"),
+    ("Lear", r"\blear\b"),
+    ("Aptiv", r"\baptiv\b"),
+    ("Valeo", r"\bvaleo\b"),
+    ("Hitachi Astemo", r"\bastemo\b|hitachi automotive"),
+    ("Brembo", r"\bbrembo\b"),
+    ("Akebono", r"\bakebono\b"),
+    ("Yazaki", r"\byazaki\b"),
+    ("Sumitomo Electric", r"sumitomo (electric|wiring)"),
+    ("LG Energy Solution", r"\blg\s*(energy|chem)"),
+    ("LG Electronics", r"\blg\s*electronics"),
+    ("Samsung SDI", r"samsung\s*sdi"),
+    ("Panasonic", r"\bpanasonic\b"),
+    ("Gentex", r"\bgentex\b"),
+    ("Harman", r"\bharman\b"),
+    ("Visteon", r"\bvisteon\b"),
+    ("Adient", r"\badient\b"),
+    ("Forvia / Faurecia", r"\bfaurecia\b|\bforvia\b"),
+    ("Hella", r"\bhella\b"),
+    ("Marelli", r"\bmarelli\b|calsonic"),
+    ("Koito", r"\bkoito\b"),
+    ("Stanley Electric", r"stanley electric"),
+    ("BorgWarner", r"borg\s*warner"),
+    ("Dana", r"\bdana\b"),
+    ("American Axle", r"american axle"),
+    ("Nexteer", r"\bnexteer\b"),
+    ("JTEKT", r"\bjtekt\b"),
+    ("Schaeffler", r"\bschaeffler\b"),
+    ("Tenneco", r"\btenneco\b"),
+    ("Mahle", r"\bmahle\b"),
+    ("Bridgestone", r"\bbridgestone\b|\bfirestone\b"),
+    ("Goodyear", r"\bgoodyear\b"),
+    ("Michelin", r"\bmichelin\b"),
+    ("Webasto", r"\bwebasto\b"),
+    ("Mando", r"\bmando\b"),
+    ("Nidec", r"\bnidec\b"),
+]
+
 CARMAKER_RULES = [
     ("GM", r"general motors"),
     ("Ford", r"\bford\b"),
@@ -36,7 +83,7 @@ CARMAKER_RULES = [
     ("Mitsubishi", r"mitsubishi"),
     ("BMW", r"\bbmw\b"),
     ("Mercedes-Benz / Daimler Vans", r"mercedes|daimler vans"),
-    ("Daimler Trucks", r"daimler trucks"),
+    ("Daimler Trucks", r"daimler trucks?\b"),
     ("Volkswagen Group", r"volkswagen"),
     ("Jaguar Land Rover", r"jaguar"),
     ("Volvo", r"volvo"),
@@ -67,11 +114,55 @@ def _match(name: str, rules: list[tuple[str, str]]) -> str | None:
 def supplier(name: str) -> str:
     if not name or not name.strip():
         return ""
-    return _match(name, SUPPLIER_RULES) or _clean(name)
+    return _match(name, SUPPLIER_RULES) or _match(name, GENERAL_SUPPLIER_RULES) or _clean(name)
+
+
+# Words that name a region or legal form rather than the company, removed
+# before comparing names ("Robert Bosch LLC" and "Bosch North America").
+_REGION = re.compile(
+    r"\b(north american?|of america|americas?|usa|u\s?s\s?a|us|mexico|de mexico|s\s?de\s?r\s?l(\s?de\s?c\s?v)?|"
+    r"s\s?a\s?de\s?c\s?v|de\s?c\s?v|international|group|holdings?)\b", re.I)
+
+
+def supplier_key(name: str) -> str:
+    """Lower-case key for grouping one supplier's recalls across reports."""
+    canonical = supplier(name)
+    if not canonical:
+        return ""
+    if _match(name, SUPPLIER_RULES) or _match(name, GENERAL_SUPPLIER_RULES):
+        return canonical.lower()
+    s = _REGION.sub(" ", canonical.lower())
+    s = re.sub(r"[^a-z0-9& ]+", " ", s)
+    return " ".join(s.split()) or canonical.lower()
+
+
+def is_in_house(supplier_name: str, filer: str) -> bool:
+    """True when the 'supplier' is the carmaker itself (its own plant or
+    division), which says nothing about other carmakers' exposure."""
+    if not supplier_name:
+        return False
+    if _match(supplier_name, SUPPLIER_RULES) or _match(supplier_name, GENERAL_SUPPLIER_RULES):
+        return False
+    own = _match(supplier_name, CARMAKER_RULES)
+    if own is not None and own == _match(filer, CARMAKER_RULES):
+        return True
+    return bool(supplier_key(supplier_name)) and supplier_key(supplier_name) == supplier_key(filer)
 
 
 def carmaker(filer: str) -> str:
     return _match(filer, CARMAKER_RULES) or _clean(filer)
+
+
+# The bulk file is all capitals; title case suits names, except these.
+KEEP_CAPS = {"GMC", "BMW", "MINI", "RAM", "FCA", "USA", "LLC", "TRW", "ZF", "ARC",
+             "SRX", "XT5", "XT6", "CTS", "ATS", "MDX", "RDX", "TLX", "ILX", "NSX", "GT",
+             "MKZ", "MKC", "MKX", "MKT", "UX", "NX", "RX", "GX", "LX", "ES", "IS", "GS",
+             "HHR", "SSR", "SUV", "RV", "EV"}
+
+
+def nice(text: str) -> str:
+    """Title-case an all-capitals name but keep acronyms such as GMC and BMW."""
+    return " ".join(w if w in KEEP_CAPS else w.title() for w in text.split())
 
 
 def is_supplier_filer(filer: str) -> bool:

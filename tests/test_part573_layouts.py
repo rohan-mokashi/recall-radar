@@ -45,7 +45,15 @@ def test_inline_layout():
     assert [x.name for x in parse(LAYOUT_INLINE).suppliers] == ["TK Holdings, Inc.", "Takata Corporation"]
 
 
+def test_supplier_section_across_page_break():
+    # Real report: the page footer falls between "Component Manufacturer" and "Name:".
+    from pathlib import Path
+    text = (Path(__file__).parent / "fixtures" / "RCLRPT-26V020-2665.txt").read_text(encoding="utf-8")
+    assert [(x.name, x.tier) for x in parse(text).suppliers] == [("Lippert", "Tier 1")]
+
+
 if __name__ == "__main__":
     test_2025_layout()
     test_inline_layout()
+    test_supplier_section_across_page_break()
     print("ok")

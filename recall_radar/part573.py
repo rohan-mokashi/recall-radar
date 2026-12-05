@@ -102,8 +102,22 @@ def _layout_inline(text: str) -> list[Supplier]:
     return [Supplier(name=n) for n in names]
 
 
+# Page footer and header lines. When the supplier section spans two pages they
+# sit between "Component Manufacturer" and "Name:", and must go first.
+_PAGE_LINES = re.compile(
+    r"^.*(submitted pursuant to 49 CFR|Part 573 Safety Recall Report\s+Page \d+ of \d+).*\n"
+    r"|^\s*\d{2}[VECT]\d{3}\s*\n",
+    re.M,
+)
+
+
+def without_page_breaks(text: str) -> str:
+    return _PAGE_LINES.sub("", text.replace("\f", "\n"))
+
+
 def parse(text: str) -> Part573:
     out = Part573()
+    text = without_page_breaks(text)
     m = re.search(r"NHTSA Recall No\.\s*:\s*(\S+)", text)
     out.recall_no = m.group(1) if m else ""
     m = re.search(r"Manufacturer Name\s*:\s*(.+)", text)

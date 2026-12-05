@@ -1,0 +1,51 @@
+name: Backfill supplier history
+
+# Run by hand. Reads the Part 573 report of every vehicle recall in the chosen
+# years and saves the suppliers in data/state/ (sends nothing). One request at
+# a time; resumable, so if the time budget runs out, run it again.
+on:
+  workflow_dispatch:
+    inputs:
+      first_year:
+        description: First year
+        default: "2023"
+      last_year:
+        description: Last year
+        default: "2026"
+      max_minutes:
+        description: Stop after this many minutes (progress is kept)
+        default: "320"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: recall-radar-state
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pdftotext
+        run: sudo apt-get update -q && sudo apt-get install -y -q poppler-utils
+      - name: Backfill
+        env:
+          FIRST_YEAR: ${{ inputs.first_year }}
+          LAST_YEAR: ${{ inputs.last_year }}
+          MAX_MINUTES: ${{ inputs.max_minutes }}
+        run: python -u scripts/agent.py backfill "$FIRST_YEAR" "$LAST_YEAR" --max-minutes "$MAX_MINUTES"
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/state
+          git diff --cached --quiet || git commit -q -m "Backfill supplier history"
+          git pull -q --rebase
+          git push -q
