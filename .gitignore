@@ -11,3 +11,6 @@ site/.next/
 site/out/
 site/next-env.d.ts
 site/*.tsbuildinfo
+
+# Local helper (reads Hermes settings on this laptop)
+.claude/copy-telegram-secrets.ps1

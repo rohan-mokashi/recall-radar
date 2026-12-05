@@ -25,6 +25,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("seed")
+    sub.add_parser("ping", help="send a test message to Telegram")
     d = sub.add_parser("daily")
     d.add_argument("--dry-run", action="store_true", help="print messages instead of sending")
     d.add_argument("--max", type=int, default=None, help="check at most this many recalls")
@@ -36,6 +37,18 @@ def main() -> int:
     args = ap.parse_args()
 
     today = datetime.now(timezone.utc).date()
+    if args.cmd == "ping":
+        if not notify.configured():
+            print("Telegram is not configured (TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID)")
+            return 2
+        state = watch.State.load()
+        notify.send_telegram(
+            "<b>Recall Radar is connected</b>\n"
+            f"Supplier history so far: {len(state.rows):,} suppliers from {len(state.processed):,} recalls.\n"
+            "You will get an alert when a new recall names a supplier already seen at another "
+            "carmaker in the same part area, and a summary every Monday.")
+        print("test message sent")
+        return 0
     if args.cmd == "seed":
         n = watch.seed_from_site(ROOT / "site" / "data" / "recall-radar.json", today)
         print(f"seeded {n} airbag recalls")
