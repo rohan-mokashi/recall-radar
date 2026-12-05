@@ -46,6 +46,8 @@ in plain language and keep steps small.
   workflows. Exposure = same supplier, same NHTSA part area, other carmaker.
   Max 5 alerts per run; Monday digest. Secrets: `TELEGRAM_BOT_TOKEN`,
   `TELEGRAM_CHAT_ID` (set by Rohan with `gh secret set`, never in chat).
+  Alerts use a dedicated Recall Radar bot, not the Aragorn/Hermes bot: never
+  copy the token from Hermes's `.env`. Test with the `telegram-test.yml` workflow.
   Local test runs must set `RECALL_RADAR_STATE` to a scratch folder.
 - `data/raw/`: downloads; git-ignored, re-creatable.
 - `docs/`: findings and decisions.
