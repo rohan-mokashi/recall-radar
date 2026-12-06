@@ -69,6 +69,59 @@ GENERAL_SUPPLIER_RULES = [
     ("Webasto", r"\bwebasto\b"),
     ("Mando", r"\bmando\b"),
     ("Nidec", r"\bnidec\b"),
+    # Added after the 2023–2026 backfill review: one company, several entity names.
+    ("Meritor", r"\bmeritor\b"),                 # before Cummins: "Meritor (Cummins)" stays Meritor
+    ("Cummins", r"\bcummins\b"),
+    ("Lippert", r"\blippert\b"),
+    ("Suburban (Airxcel)", r"\bsuburban\b"),
+    ("Bendix", r"\bbendix\b"),
+    ("Weldon (Akron Brass)", r"\bweldon\b"),
+    ("Aumovio", r"\baumovio\b"),
+    ("Vitesco Technologies", r"\bvitesco\b"),
+    ("Yanfeng", r"\byanfeng\b"),
+    ("OP Mobility (Plastic Omnium)", r"plastic\s*omnium|\bop mobility\b"),
+    ("Leoni", r"\bleoni\b"),
+    ("Kromberg & Schubert", r"\bkromberg\b"),
+    ("Martinrea", r"\bmartinrea\b"),
+    ("Nemak", r"\bnemak\b"),
+    ("Grote", r"\bgrote\b"),
+    ("Dexter", r"\bdexter\b"),
+    ("Hendrickson", r"\bhendrickson\b"),
+    ("Kostal", r"\bkostal\b"),
+    ("Cooper Standard", r"cooper[\s-]*standard"),
+    ("Altec", r"\baltec\b"),
+    ("Alps Alpine", r"\balps\b"),
+    ("Ametek", r"\bametek\b"),
+    ("Brose", r"\bbrose\b"),
+    ("Hyundam", r"\bhyundam\b"),
+    ("Dicor", r"\bdicor\b"),
+    ("Orscheln", r"\borscheln\b"),
+    ("Sensata", r"\bsensata\b"),
+    ("Spheros", r"\bspheros\b"),
+    ("Thyssenkrupp", r"thyssen\s*krupp"),
+    ("Trico", r"\btrico\b"),
+    ("Recaro", r"\brecaro\b"),
+    ("Saga Tekkosho", r"saga tekk?o"),
+    ("Reyco Granning", r"\breyco\b"),
+    ("Samsong", r"\bsamsong\b"),
+    ("Sanoh", r"\bsanoh\b"),
+    ("Keumgang", r"\bkeumgang\b"),
+    ("Ricon", r"\bricon\b"),
+    ("Usui", r"\busui\b"),
+    ("Freudenberg", r"\bfreudenberg\b"),
+    ("Pilkington", r"\bpilkington\b"),
+    ("Saint-Gobain", r"saint[\s-]*gobain"),
+    ("Seoyon E-Hwa", r"\bseoyon\b"),
+    ("Yorozu", r"\byorozu\b"),
+    ("Vitro", r"\bvitro\b"),
+    ("Ficosa", r"\bficosa\b"),
+    ("Minth", r"\bminth\b"),
+    ("Patrick Industries", r"\bpatrick (industries|distribution)\b"),
+    ("Wiley Metal", r"wiley metal"),
+    ("Rock Run", r"\brock run\b"),
+    ("Kodiak Controls", r"kodiak controls"),
+    ("Asia Pacific Light Alloy", r"asia pacific light alloy"),
+    ("Merit Automotive Electronics", r"merit automotive"),
 ]
 
 CARMAKER_RULES = [
@@ -141,8 +194,9 @@ def is_in_house(supplier_name: str, filer: str) -> bool:
     division), which says nothing about other carmakers' exposure."""
     if not supplier_name:
         return False
-    if _match(supplier_name, SUPPLIER_RULES) or _match(supplier_name, GENERAL_SUPPLIER_RULES):
-        return False
+    named = _match(supplier_name, SUPPLIER_RULES) or _match(supplier_name, GENERAL_SUPPLIER_RULES)
+    if named:                       # a known supplier: in-house only if it also filed the recall
+        return named == (_match(filer, SUPPLIER_RULES) or _match(filer, GENERAL_SUPPLIER_RULES))
     own = _match(supplier_name, CARMAKER_RULES)
     if own is not None and own == _match(filer, CARMAKER_RULES):
         return True

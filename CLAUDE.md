@@ -49,6 +49,8 @@ in plain language and keep steps small.
   Alerts use a dedicated Recall Radar bot, not the Aragorn/Hermes bot: never
   copy the token from Hermes's `.env`. Test with the `telegram-test.yml` workflow.
   Local test runs must set `RECALL_RADAR_STATE` to a scratch folder.
+  `scripts/review_backfill.py` checks coverage, shared suppliers and replayed
+  alerts; findings in `docs/backfill-review.md`.
 - `data/raw/`: downloads; git-ignored, re-creatable.
 - `docs/`: findings and decisions.
 

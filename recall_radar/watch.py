@@ -190,7 +190,13 @@ class State:
 
     @classmethod
     def load(cls) -> "State":
-        return cls(read_csv(SUPPLIER_ROWS),
+        rows = read_csv(SUPPLIER_ROWS)
+        for r in rows:                     # apply today's naming rules to report-read rows
+            if r.get("source") == "Part 573 report" and r.get("supplier_as_written"):
+                r["supplier"] = names.supplier(r["supplier_as_written"])
+                r["supplier_key"] = names.supplier_key(r["supplier_as_written"])
+                r["in_house"] = "yes" if names.is_in_house(r["supplier_as_written"], r["filer"]) else ""
+        return cls(rows,
                    {r["campno"]: r for r in read_csv(PROCESSED)},
                    {r["key"]: r for r in read_csv(ALERTS)})
 
