@@ -128,9 +128,11 @@ def main() -> int:
         history.extend(by_camp[campno])
     per_month = Counter(e.row["report_date"][:7] for e in alerts)
     out.append("## 3. Replay: alerts the agent would have sent\n")
-    out.append(f"{len(alerts)} recalls would have triggered a strong exposure alert "
-               f"(same supplier, same part area, another carmaker) — about "
-               f"{len(alerts) / max(len(per_month), 1):.1f} per month in the months with any.\n")
+    sized = [e for e in alerts if int(e.row["units"] or 0) >= watch.MIN_ALERT_UNITS]
+    out.append(f"{len(alerts)} recalls match an earlier recall of the same kind of part from the same "
+               f"supplier at another carmaker — about {len(alerts) / max(len(per_month), 1):.1f} per month in "
+               f"the months with any. {len(sized)} of them cover {watch.MIN_ALERT_UNITS:,} vehicles or more "
+               f"and would have been sent as alerts; the rest go in the Monday summary.\n")
     big = sorted(alerts, key=lambda e: -int(e.row["units"] or 0))[:15]
     out.append(table(["Recall", "Filed", "Carmaker", "Supplier", "Part area", "Vehicles", "Earlier at"],
                      [[e.row["recall_id"], e.row["report_date"], e.row["carmaker"], e.row["supplier"],

@@ -19,8 +19,10 @@ over the period. Regenerate the tables with `python scripts/review_backfill.py`.
   supplier.
 - **Shared suppliers are common.** 804 distinct outside suppliers; 169 of them
   appear in recalls from two or more carmakers.
-- **The agent would have sent about 16 alerts a month** (760 over the period),
-  well within the limit of 5 a day. Some are noisy (see below).
+- **The first alert rule was too loose.** Matching on the broad NHTSA part
+  area alone would have given 760 alerts (16 a month), many for unrelated
+  parts. The sharper rule (section 6) gives 319 alerts over the period,
+  about 7 a month, with smaller matches moved to the Monday summary.
 
 ## 1. Coverage
 
@@ -91,37 +93,74 @@ of small builders but only thousands of vehicles.
 
 ## 5. Replay: what the agent would have flagged
 
-Run over 2023–2026 in date order, 760 recalls would have triggered an alert
-(same supplier, same NHTSA part area, another carmaker). The largest:
+Run over 2023–2026 in date order with the rule now in use (section 6), 678
+recalls match an earlier recall of the same kind of part from the same
+supplier at another carmaker. 319 of them cover 1,000 vehicles or more and
+would have been sent as alerts. The largest:
 
 | Recall | Filed | Carmaker | Supplier | Part area | Vehicles | Seen earlier at |
 |---|---|---|---|---|---|---|
-| 24V-554 | 2024-07-24 | Tesla | Magna | Electrical, latches | 1,849,638 | Fisker, GM |
 | 23V-652 | 2023-09-25 | Kia | Mando | Hydraulic brakes | 1,730,192 | Hyundai |
 | 24V-744 | 2024-10-03 | Honda | Hitachi Astemo | Steering | 1,693,199 | Mazda |
 | 25V-572 | 2025-09-03 | Ford | Magna | Reversing camera | 1,456,417 | Stellantis, Jayco, Mazda |
-| 24V-653 | 2024-09-05 | Stellantis | Continental | ESC, hydraulic brakes | 1,025,432 | BMW, Ford, Honda, Mazda and others |
+| 24V-653 | 2024-09-05 | Stellantis | Continental | ESC, hydraulic brakes | 1,025,432 | BMW, Ford, Honda, Mazda, Volvo |
 | 23V-334 | 2023-05-10 | GM | ARC Automotive | Air bags | 995,085 | Ford |
+| 26V-531 | 2026-08-13 | Stellantis | Harman | Reversing camera | 844,028 | Ford, Jayco |
 
-The ARC Automotive alert (GM 23V-334 after Ford's earlier ARC inflator
-recall) matches the real story from the airbag backtest, which is a good sign.
+The ARC Automotive alert (GM 23V-334, `RCLRPT-23V334-3594.PDF`, after Ford's
+ARC inflator recall 17V-529, `RCLRPT-17V529-8684.pdf`) matches the real story
+from the airbag backtest, which is a good sign.
 
-## 6. What this means for the alerts
+## 6. Sharpening the alerts (7 December 2026)
 
-- **Volume is fine; precision needs work.** 16 alerts a month is readable,
-  but the part areas NHTSA uses are broad ("Electrical System", "Steering").
-  Bosch alone would have triggered 41 alerts, mostly for unrelated parts.
-  Matching on the part name or part number as well as the area would cut the
-  noise.
+The first rule alerted whenever the same supplier appeared in the same NHTSA
+part area at another carmaker. Those areas are broad ("Steering",
+"Electrical System"), so a Bosch tie rod at Nissan matched a Bosch steering
+box at Hyundai, and Bosch alone would have triggered 41 alerts.
+
+**New rule: same kind of part.** Two recalls from the same supplier match when
+either
+- their NHTSA component codes share the second level (for example both
+  "STEERING: GEAR BOX", or both "AIR BAGS: AIR BAG/RESTRAINT CONTROL MODULE"), or
+- they share the area and a distinctive word in the carmaker's part name
+  ("Central Vision Park Assist Module" in both). General words ("module",
+  "assy", "software") and the area's own words ("brake" in a brake recall)
+  do not count.
+
+When one of the two recalls gives only the area, with no second level, the
+parts cannot be told apart, so the area match still counts. This keeps the
+GM/Ford ARC case above, where Ford's report gives only "AIR BAGS".
+
+Checked by hand on samples: the matches kept for Bosch are reversing-camera
+displays, steering gears, brake boosters and air-bag control units at
+different carmakers; the 82 dropped are different parts in the same area
+(a seat-belt pretensioner against a retractor, a starter motor against
+battery software). Same-area matches are still mentioned in the memo, but do
+not trigger an alert on their own.
+
+**Size threshold.** A third of the matches are for recalls of fewer than 100
+vehicles (fire trucks, RVs, buses). The decision was to alert only for recalls of
+1,000 vehicles or more; smaller matches are listed in the Monday summary.
+
+| Rule | Matches 2023–2026 | Alerts a month |
+|---|---|---|
+| Same supplier, same area (old) | 760 | 16 |
+| Same kind of part | 678 | 14 |
+| Same kind of part, 1,000+ vehicles (now in use) | 319 | 7 |
+
+## 7. Remaining limits
+
 - **Group relationships matter.** Kia and Hyundai share suppliers (Mando,
   Mobis) because they are one group; an alert between them is less
   surprising than one between unrelated carmakers.
 - **GM and Forest River are blind spots** because they rarely name suppliers.
   The narrative text sometimes names one; that is a job for the Claude step
   (with the existing rule that the quote must appear word for word).
+- A few weak matches remain where NHTSA's second level is itself broad
+  ("STEERING: LINKAGES" for both steering software and a tie rod).
 
 ## Next steps
 
-1. Tighten "strong" exposure to need a matching part name, not just the area.
-2. Re-check the 851 "no supplier" recalls with the page-break-safe reader.
-3. Show the history and new alerts on the website as a live feed.
+1. Re-check the 851 "no supplier" recalls with the page-break-safe reader.
+2. Show the history and new alerts on the website as a live feed.
+3. Flag alerts between carmakers of the same group (Hyundai/Kia, VW/Audi/Porsche).

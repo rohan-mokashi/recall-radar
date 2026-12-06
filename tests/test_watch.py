@@ -1,7 +1,7 @@
 """The daily agent's decision rules, tested offline (no NHTSA or Telegram calls)."""
 
 from recall_radar import names, notify
-from recall_radar.watch import areas, find_exposure, memo_html
+from recall_radar.watch import areas, find_exposure, memo_html, same_part
 
 
 def row(campno, carmaker, supplier, components, date="2026-11-20", in_house="", parts="", report="RCLRPT-X.pdf"):
@@ -43,17 +43,38 @@ def test_areas():
 
 def test_exposure():
     history = [
-        row("24V100000", "GM", "Robert Bosch LLC", "SERVICE BRAKES, HYDRAULIC:ANTILOCK", "2024-03-01"),
+        row("24V100000", "GM", "Robert Bosch LLC", "SERVICE BRAKES, HYDRAULIC:POWER ASSIST:VACUUM", "2024-03-01"),
+        row("24V150000", "Nissan", "Bosch", "SERVICE BRAKES, HYDRAULIC:ANTILOCK:CONTROL UNIT", "2024-05-01"),
         row("25V200000", "Toyota", "Bosch Corporation", "ELECTRICAL SYSTEM:SOFTWARE", "2025-06-01"),
         row("25V300000", "Ford", "Robert Bosch LLC", "SERVICE BRAKES, HYDRAULIC", "2025-07-01"),  # same carmaker
         row("25V400000", "Honda", "Denso", "SERVICE BRAKES, HYDRAULIC", "2025-08-01"),           # other supplier
     ]
-    new = row("26V793000", "Ford", "Bosch North America", "SERVICE BRAKES, HYDRAULIC:FOUNDATION COMPONENTS")
+    new = row("26V793000", "Ford", "Bosch North America", "SERVICE BRAKES, HYDRAULIC:POWER ASSIST:HYDRAULIC")
     e = find_exposure(new, history)
-    assert [h["campno"] for h in e.strong] == ["24V100000"]          # GM, same supplier, same part area
-    assert [h["campno"] for h in e.weak] == ["25V200000"]            # Toyota, same supplier, other part
+    assert [h["campno"] for h in e.strong] == ["24V100000"]          # GM: same sub-system (power assist)
+    assert [h["campno"] for h in e.area] == ["24V150000"]            # Nissan: brakes, but the ABS unit
+    assert [h["campno"] for h in e.weak] == ["25V200000"]            # Toyota: another area altogether
     # A part the carmaker made itself is never an exposure.
     assert find_exposure(row("26V794000", "Ford", "Ford Motor Company", "ENGINE", in_house="yes"), history) is None
+
+
+def test_same_part():
+    def r(components, parts=""):
+        return row("26V001000", "Ford", "Bosch", components, parts=parts)
+    # Same sub-system.
+    assert same_part(r("STEERING:GEAR BOX:SHAFT PITMAN"), r("STEERING:GEAR BOX"))
+    # Same area, different sub-system, no shared part word: not the same part.
+    assert not same_part(r("STEERING:LINKAGES:TIE ROD", "Tie Rod"), r("STEERING:GEAR BOX", "Steering gear"))
+    # Different sub-system, but the part names share a distinctive word.
+    assert same_part(r("BACK OVER PREVENTION:DISPLAY FUNCTION", "Central Vision Park Assist Module"),
+                     r("BACK OVER PREVENTION:SOFTWARE", "Central Vision Park Assist Module"))
+    # The area's own words ('brake') and general words ('module') do not count.
+    assert not same_part(r("SERVICE BRAKES, HYDRAULIC:ANTILOCK", "Brake control module"),
+                         r("SERVICE BRAKES, HYDRAULIC:POWER ASSIST", "Brake booster module"))
+    # Only the area given (GM/Ford ARC inflators, 23V-334): cannot tell parts apart, so it counts.
+    assert same_part(r("AIR BAGS", "Driver Front Airbag Module"), r("AIR BAGS:FRONTAL:PASSENGER"))
+    # Different areas never match.
+    assert not same_part(r("STEERING:GEAR BOX"), r("AIR BAGS"))
 
 
 def test_memo_cites_sources():
@@ -78,11 +99,43 @@ def test_clean_token():
     assert not notify.TOKEN_SHAPE.match("123456789")
 
 
+def test_daily_run_sends_big_recalls_and_keeps_small_ones_for_monday():
+    from datetime import date
+    from recall_radar import watch
+    history = [row("24V100000", "GM", "Robert Bosch LLC", "STEERING:GEAR BOX", "2024-03-01")]
+    state = watch.State(rows=list(history), processed={}, alerts={})
+    big = row("26V900000", "Ford", "Bosch", "STEERING:GEAR BOX", "2026-12-07")
+    small = row("26V901000", "Jayco", "Bosch", "STEERING:GEAR BOX", "2026-12-07")
+    big["units"], small["units"] = "50000", "400"
+    camps = {r["campno"]: watch.Campaign(r["campno"], "V", r["carmaker"], "20261207", "20261207")
+             for r in (big, small)}
+    found = {big["campno"]: big, small["campno"]: small}
+    saved = (watch.State.load, watch.State.save, watch.download_bulk, watch.load_campaigns, watch.read_supplier)
+    try:
+        watch.State.load = classmethod(lambda cls: state)
+        watch.State.save = lambda self: None
+        watch.download_bulk = lambda *a, **k: None
+        watch.load_campaigns = lambda z: camps
+        watch.read_supplier = lambda c: ("supplier", [found[c.campno]], "", "RCLRPT-X.pdf")
+        sent = []
+        today = date(2026, 12, 8)                      # a Tuesday: no digest
+        watch.run_daily(today, sent.append, log=lambda *a: None)
+    finally:
+        (watch.State.load, watch.State.save, watch.download_bulk, watch.load_campaigns, watch.read_supplier) = saved
+    assert len(sent) == 1 and "26V-900" in sent[0]      # only the big recall is alerted
+    kinds = {a["campno"]: a["kind"] for a in state.alerts.values()}
+    assert kinds == {"26V900000": "exposure", "26V901000": "small_exposure"}
+    digest = watch.digest_html(state, date(2026, 12, 8), date(2026, 12, 14))
+    assert "Smaller supplier matches" in digest and "26V-901" in digest
+
+
 if __name__ == "__main__":
     test_names()
     test_in_house()
     test_areas()
     test_exposure()
+    test_same_part()
     test_memo_cites_sources()
     test_clean_token()
+    test_daily_run_sends_big_recalls_and_keeps_small_ones_for_monday()
     print("ok")

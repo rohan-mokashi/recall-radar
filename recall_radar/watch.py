@@ -26,6 +26,7 @@ import html
 import io
 import json
 import os
+import re
 import sys
 import time
 import urllib.request
@@ -50,6 +51,7 @@ SUPPLIER_ROWS = STATE / "supplier_rows.csv"
 PROCESSED = STATE / "processed.csv"
 ALERTS = STATE / "alerts.csv"
 MAX_ALERTS_PER_RUN = 5    # more than this are listed in one summary message
+MIN_ALERT_UNITS = 1000    # smaller recalls go into the Monday summary instead of an alert
 
 BULK_URL = "https://static.nhtsa.gov/odi/ffdd/rcl/FLAT_RCL_POST_2010.zip"
 BULK_ZIP = RAW / "rcl" / "FLAT_RCL_POST_2010.zip"
@@ -252,11 +254,63 @@ def areas(components: str) -> set[str]:
     return out - GENERIC_AREAS
 
 
+def systems(components: str) -> set[str]:
+    """First two levels of each NHTSA component code:
+    'STEERING:LINKAGES:TIE ROD ASSEMBLY' -> {'STEERING:LINKAGES'}. Codes with
+    only one level give nothing here."""
+    out = set()
+    for c in components.split("|"):
+        levels = [x.strip().upper() for x in c.split(":") if x.strip()]
+        if len(levels) >= 2 and levels[0] not in GENERIC_AREAS:
+            out.add(f"{levels[0]}:{levels[1]}")
+    return out
+
+
+# Words too general to say two parts are the same one.
+_GENERIC_PART_WORDS = {
+    "assy", "assembly", "asm", "asy", "module", "modules", "unit", "units", "software", "control",
+    "controller", "cont", "system", "systems", "kit", "part", "parts", "component", "components",
+    "the", "and", "with", "for", "front", "rear", "left", "right", "lh", "rh", "upper", "lower",
+    "inner", "outer", "new", "inch", "nas", "sub", "sen", "replacement", "service", "vehicle",
+    "electric", "electrical", "electronic", "power", "main", "side", "center", "centre", "ctr",
+}
+
+
+def _stem(w: str) -> str:
+    return w[:-1] if len(w) > 4 and w.endswith("s") else w
+
+
+def part_words(row: dict[str, str]) -> set[str]:
+    """Distinctive words in the carmaker's part names, leaving out general
+    words and the words of the NHTSA area itself ('brake' in a brake recall)."""
+    area_words = {_stem(w) for a in areas(row["components"]) for w in re.findall(r"[a-z]+", a.lower())}
+    words = {_stem(w) for w in re.findall(r"[a-z]{3,}", row.get("parts", "").lower())}
+    return {w for w in words if w not in _GENERIC_PART_WORDS and w not in area_words}
+
+
+def same_part(a: dict[str, str], b: dict[str, str]) -> bool:
+    """Same NHTSA sub-system, or same area and a shared distinctive part word.
+    When either recall gives only the area (no sub-system), the parts cannot be
+    told apart, so the same area counts: better one alert too many than a
+    missed ARC-style case."""
+    shared = areas(a["components"]) & areas(b["components"])
+    if not shared:
+        return False
+    sa, sb = systems(a["components"]), systems(b["components"])
+    if sa & sb:
+        return True
+    for area in shared:
+        if not any(s.startswith(area + ":") for s in sa) or not any(s.startswith(area + ":") for s in sb):
+            return True
+    return bool(part_words(a) & part_words(b))
+
+
 @dataclass
 class Exposure:
     row: dict[str, str]
-    strong: list[dict[str, str]]          # same supplier, same part area, other carmakers
+    strong: list[dict[str, str]]          # same supplier, same part, other carmakers (alert)
     weak: list[dict[str, str]]            # same supplier, other part areas
+    area: list[dict[str, str]] = field(default_factory=list)  # same area, different part
 
 
 def find_exposure(row: dict[str, str], history: list[dict[str, str]]) -> Exposure | None:
@@ -266,10 +320,12 @@ def find_exposure(row: dict[str, str], history: list[dict[str, str]]) -> Exposur
     others = [h for h in history
               if h["supplier_key"] == row["supplier_key"] and h["campno"] != row["campno"]
               and h["carmaker"] != row["carmaker"] and h.get("in_house") != "yes"]
-    strong = [h for h in others if areas(h["components"]) & mine]
-    weak = [h for h in others if h not in strong]
+    strong = [h for h in others if same_part(row, h)]
+    area = [h for h in others if h not in strong and areas(h["components"]) & mine]
+    weak = [h for h in others if h not in strong and h not in area]
     newest = lambda h: h["report_date"]  # noqa: E731
-    return Exposure(row, sorted(strong, key=newest, reverse=True), sorted(weak, key=newest, reverse=True))
+    return Exposure(row, sorted(strong, key=newest, reverse=True), sorted(weak, key=newest, reverse=True),
+                    sorted(area, key=newest, reverse=True))
 
 
 # ------------------------------------------------------------------ memos
@@ -294,7 +350,7 @@ def memo_html(e: Exposure, limit: int = 6) -> str:
         lines.append(html.escape(r["models"]))
     lines.append(f"Supplier in report: “{html.escape(r['supplier_as_written'])}” "
                  f"({_a(r['report_url'], r['report_file'])})")
-    lines += ["", "<b>Same supplier, same part area, other carmakers:</b>"]
+    lines += ["", "<b>Same supplier, same kind of part, other carmakers:</b>"]
     for h in e.strong[:limit]:
         hp = (h["parts"].split("|")[0] or h["components"].split("|")[0]).strip()
         lines.append(f"• {html.escape(h['carmaker'])} {_a(nhtsa_page(h['campno']), h['recall_id'])} "
@@ -302,6 +358,10 @@ def memo_html(e: Exposure, limit: int = 6) -> str:
                      f"{_a(h['report_url'], h['report_file'] or 'report')}")
     if len(e.strong) > limit:
         lines.append(f"…and {len(e.strong) - limit} more")
+    if e.area:
+        cm = len({h["carmaker"] for h in e.area})
+        lines.append(f"Same part area but a different part: {len(e.area)} recall{'s' if len(e.area) != 1 else ''} "
+                     f"at {cm} carmaker{'s' if cm != 1 else ''}.")
     if e.weak:
         cm = len({h["carmaker"] for h in e.weak})
         lines.append(f"Also named in {len(e.weak)} recall{'s' if len(e.weak) != 1 else ''} of other parts "
@@ -321,6 +381,7 @@ def digest_html(state: State, start: date, end: date) -> str:
     gave_up = [p for p in resolved if p["status"] == "no_report"]
     waiting = [p for p in state.processed.values() if p["status"] == "waiting"]
     sent = [a for a in state.alerts.values() if a["kind"] == "exposure" and within(a["sent"])]
+    small = [a for a in state.alerts.values() if a["kind"] == "small_exposure" and within(a["sent"])]
     by_campno = defaultdict(list)
     for r in state.rows:
         by_campno[r["campno"]].append(r)
@@ -330,6 +391,15 @@ def digest_html(state: State, start: date, end: date) -> str:
              f"Supplier left blank: {len(unread)}. Still waiting for a report: {len(waiting)}."
              + (f" Gave up waiting: {len(gave_up)}." if gave_up else ""),
              f"Exposure alerts sent: {len(sent)}."]
+    if small:
+        lines += ["", f"<b>Smaller supplier matches</b> (under {MIN_ALERT_UNITS:,} vehicles, no alert sent)"]
+        for a in sorted(small, key=lambda a: a["sent"])[:15]:
+            r = (by_campno.get(a["campno"]) or [{}])[0]
+            lines.append(f"• {_a(nhtsa_page(a['campno']), recall_id(a['campno']))} "
+                         f"{html.escape(r.get('carmaker', ''))} · {html.escape(a['supplier'])} · "
+                         f"{int(r.get('units') or 0):,} vehicles · same part as {html.escape(', '.join(a['matches'].split()[:3]))}")
+        if len(small) > 15:
+            lines.append(f"…and {len(small) - 15} more")
     if found:
         lines += ["", "<b>Suppliers named this week</b>"]
         for p in sorted(found, key=lambda p: p["report_date"], reverse=True)[:15]:
@@ -401,8 +471,11 @@ def run_daily(today: date, notify: Notify, window_days: int = WAIT_DAYS,
             state.rows.append(row)
             key = f"exposure:{row['campno']}:{row['supplier_key']}"
             if e and e.strong and key not in state.alerts:
-                found.append(e)
-                state.alerts[key] = {"key": key, "sent": today.isoformat(), "kind": "exposure",
+                small = int(row["units"] or 0) < MIN_ALERT_UNITS
+                if not small:
+                    found.append(e)
+                state.alerts[key] = {"key": key, "sent": today.isoformat(),
+                                     "kind": "small_exposure" if small else "exposure",
                                      "campno": row["campno"], "supplier": row["supplier"],
                                      "matches": " ".join(h["recall_id"] for h in e.strong[:20])}
         log(f"  {recall_id(c.campno)} {names.carmaker(c.filer)}: {status}"

@@ -43,8 +43,10 @@ in plain language and keep steps small.
   (Telegram), `scripts/agent.py` (`seed`, `daily [--dry-run]`, `backfill Y1 Y2`).
   Runs on GitHub Actions: `.github/workflows/daily.yml` (11:30 UTC) and
   `backfill.yml` (manual). State in `data/state/*.csv`, committed by the
-  workflows. Exposure = same supplier, same NHTSA part area, other carmaker.
-  Max 5 alerts per run; Monday digest. Secrets: `TELEGRAM_BOT_TOKEN`,
+  workflows. Exposure = same supplier, same kind of part (same NHTSA
+  sub-system, or same area plus a shared part-name word; area only if a
+  recall gives no sub-system), other carmaker. Alerts only for 1,000+
+  vehicles (smaller ones in the Monday digest); max 5 alerts per run. Secrets: `TELEGRAM_BOT_TOKEN`,
   `TELEGRAM_CHAT_ID` (set by Rohan with `gh secret set`, never in chat).
   Alerts use a dedicated Recall Radar bot, not the Aragorn/Hermes bot: never
   copy the token from Hermes's `.env`. Test with the `telegram-test.yml` workflow.
