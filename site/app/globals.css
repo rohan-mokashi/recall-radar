@@ -11,6 +11,9 @@
   --series-2: #f47230; /* first public signal */
   --accent-wash: #eef5fd;
   --link: #1b64be;
+  --good: #1f9d55;
+  --good-wash: rgba(31, 157, 85, 0.18);
+  --alert-wash: #fdf0e8;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -26,6 +29,9 @@
     --series-2: #e76624;
     --accent-wash: #15253a;
     --link: #6aabf1;
+    --good: #3fbf72;
+    --good-wash: rgba(63, 191, 114, 0.22);
+    --alert-wash: #33200f;
   }
 }
 
@@ -121,3 +127,36 @@ tbody tr:hover td { background: var(--accent-wash); }
 .method ol { padding-left: 20px; margin: 8px 0 0; }
 .method li { margin: 6px 0; }
 footer { padding: 32px 0 56px; font-size: 13px; color: var(--text-2); border-top: 1px solid var(--grid); margin-top: 48px; }
+
+/* Live supplier watch */
+.live-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.live-eyebrow { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 3px var(--good-wash); }
+.live-updated { margin: 0 0 10px; }
+.live-stats { margin: 20px 0 4px; }
+.live-sub { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+.live-sub h3 { margin: 0; }
+.matches { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 12px; }
+.match { border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.match-top { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); }
+.match-top .badge { margin-left: 0; }
+.strong-badge { color: var(--text); border-color: var(--series-2); background: var(--alert-wash); }
+.match-title { margin: 4px 0 0; font-size: 16px; }
+.earlier { margin: 0; padding-left: 18px; font-size: 14px; }
+.earlier li { margin: 2px 0; }
+.cite-line { margin: 8px 0 0; font-size: 13px; color: var(--text-2); overflow-wrap: anywhere; }
+.chip.more { margin-top: 12px; }
+table.latest tbody tr { cursor: default; }
+table.latest .nowrap { white-space: nowrap; }
+table.latest .part { color: var(--text-2); min-width: 140px; }
+.cite-inline { font-size: 13px; }
+@media (max-width: 640px) {
+  table.latest thead { display: none; }
+  table.latest, table.latest tbody { display: block; }
+  table.latest tr { display: grid; grid-template-columns: auto auto 1fr; column-gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--grid); }
+  table.latest td { border: 0; padding: 1px 0; }
+  table.latest td:nth-child(n + 4) { grid-column: 1 / -1; }
+  table.latest td.num { text-align: left; color: var(--text-2); font-size: 13px; }
+  table.latest td.num::after { content: " vehicles"; }
+  table.latest td:first-child { color: var(--text-2); }
+}

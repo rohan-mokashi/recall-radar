@@ -129,6 +129,24 @@ def test_daily_run_sends_big_recalls_and_keeps_small_ones_for_monday():
     assert "Smaller supplier matches" in digest and "26V-901" in digest
 
 
+def test_feed():
+    from datetime import date
+    from recall_radar import watch
+    from recall_radar.feed import build_feed
+    old = row("25V100000", "GM", "Robert Bosch LLC", "STEERING:GEAR BOX", "2025-03-01", parts="Steering gear")
+    big = row("26V900000", "Ford", "Bosch", "STEERING:GEAR BOX", "2026-11-01", parts="Gear assembly")
+    small = row("26V901000", "Jayco", "Bosch", "STEERING:GEAR BOX", "2026-11-02")
+    small["units"], big["units"] = "400", "50000"
+    own = row("26V902000", "Ford", "Ford Motor Company", "ENGINE:BLOCK", "2026-11-03", in_house="yes")
+    state = watch.State(rows=[old, big, small, own], processed={}, alerts={})
+    f = build_feed(state, date(2026, 12, 7))
+    assert [m["id"] for m in f["matches"]] == ["26V-901", "26V-900"]          # newest first
+    assert [m["alerted"] for m in f["matches"]] == [False, True]              # 1,000-vehicle threshold
+    first = f["matches"][1]["earlier"][0]
+    assert first["id"] == "25V-100" and first["reportFile"] and first["nhtsaUrl"].endswith("25V100")
+    assert f["latest"][0]["id"] == "26V-902" and f["latest"][0]["inHouse"] is True
+
+
 if __name__ == "__main__":
     test_names()
     test_in_house()
@@ -137,5 +155,6 @@ if __name__ == "__main__":
     test_same_part()
     test_memo_cites_sources()
     test_clean_token()
+    test_feed()
     test_daily_run_sends_big_recalls_and_keeps_small_ones_for_monday()
     print("ok")

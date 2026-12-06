@@ -1,7 +1,9 @@
 import raw from "@/data/recall-radar.json";
 import Explorer from "@/components/Explorer";
 import Timeline from "@/components/Timeline";
-import { AIRBAG_MAKERS, OWN_RECALL, type Data, fmtDate, fmtNum } from "@/lib/types";
+import LiveFeed from "@/components/LiveFeed";
+import feedSnapshot from "@/data/feed.json";
+import { AIRBAG_MAKERS, OWN_RECALL, type Data, type Feed, fmtDate, fmtNum } from "@/lib/types";
 
 const data = raw as unknown as Data;
 
@@ -19,7 +21,7 @@ export default function Page() {
           Car parts come from a small number of suppliers who sell to many carmakers. When a recall names a
           supplier, other carmakers using that supplier may be next. <strong>The supplier's name is not in
           NHTSA's recall database: it sits inside each recall's PDF report.</strong> Recall Radar reads those
-          reports and joins the dots, starting with airbag inflators.
+          reports and joins the dots. It checks every new US vehicle recall each day, and below is a deep dive on airbag inflators.
         </p>
         <div className="stats">
           <div className="stat"><div className="value">{fmtNum(data.counts.recalls)}</div><div className="label">airbag-inflator rupture recalls, 2013–2026</div></div>
@@ -29,8 +31,12 @@ export default function Page() {
         </div>
       </header>
 
+      <section aria-labelledby="live">
+        <LiveFeed snapshot={feedSnapshot as unknown as Feed} />
+      </section>
+
       <section aria-labelledby="cases">
-        <h2 id="cases" style={{ marginBottom: 14 }}>What the reports show</h2>
+        <h2 id="cases" style={{ marginBottom: 14 }}>Deep dive: airbag inflators</h2>
         {data.cases.map((c) => (
           <article className="card" key={c.id}>
             <h3 style={{ fontSize: 20 }}>{c.title}</h3>

@@ -142,7 +142,7 @@ def load_campaigns(zip_path: Path) -> dict[str, Campaign]:
             for values in reader:
                 if not values:
                     continue
-                r = dict(zip(FIELDS, values))
+                r = {k: fix_text(v) for k, v in zip(FIELDS, values)}
                 c = out.get(r["CAMPNO"])
                 if c is None:
                     c = out[r["CAMPNO"]] = Campaign(r["CAMPNO"], r["RCLTYPECD"], r["MFGNAME"],
@@ -165,6 +165,18 @@ def load_campaigns(zip_path: Path) -> dict[str, Campaign]:
 
 
 # -------------------------------------------------------------------- state
+
+def fix_text(s: str) -> str:
+    """The bulk file is mostly Latin-1, but some entries hold UTF-8 text
+    (curly quotes, dashes) that Latin-1 reading turns into 'â€™'. Re-read
+    those; leave genuine Latin-1 text alone."""
+    if not s or not any("\x80" <= ch <= "\xff" for ch in s):
+        return s
+    try:
+        return s.encode("latin-1").decode("utf-8")
+    except (UnicodeEncodeError, UnicodeDecodeError):
+        return s
+
 
 def read_csv(path: Path) -> list[dict[str, str]]:
     if not path.exists():
@@ -193,6 +205,9 @@ class State:
     @classmethod
     def load(cls) -> "State":
         rows = read_csv(SUPPLIER_ROWS)
+        for r in rows:
+            for k in ("parts", "models", "components", "filer"):
+                r[k] = fix_text(r.get(k, ""))
         for r in rows:                     # apply today's naming rules to report-read rows
             if r.get("source") == "Part 573 report" and r.get("supplier_as_written"):
                 r["supplier"] = names.supplier(r["supplier_as_written"])

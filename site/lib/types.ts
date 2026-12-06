@@ -60,6 +60,31 @@ export type Data = {
   recalls: Recall[];
 };
 
+/** Live feed written by the daily agent (data/state/feed.json). */
+export type FeedRecall = {
+  id: string; campno: string; date: string; carmaker: string; part: string; units: number;
+  reportFile: string; reportUrl: string; nhtsaUrl: string;
+};
+
+export type FeedMatch = FeedRecall & {
+  supplier: string; supplierAsWritten: string; models: string; alerted: boolean;
+  earlier: FeedRecall[]; moreEarlier: number; earlierCarmakers: number; sameAreaOtherPart: number;
+};
+
+export type Feed = {
+  generated: string;
+  minAlertUnits: number;
+  counts: {
+    recallsChecked: number; supplierNamed: number; waiting: number; sharedSuppliers: number;
+    matchesLastYear: number; alertsLastYear: number;
+  };
+  matches: FeedMatch[];
+  latest: (FeedRecall & { supplier: string; inHouse: boolean })[];
+};
+
+export const FEED_URL =
+  "https://raw.githubusercontent.com/rohan-mokashi/recall-radar/main/data/state/feed.json";
+
 /** Airbag and inflator makers. Other names in the supplier field are plants,
  *  repairers or consultants that a report happened to list. */
 export const AIRBAG_MAKERS = new Set([
