@@ -2,8 +2,8 @@
  "generated": "2026-12-08",
  "minAlertUnits": 1000,
  "counts": {
-  "recallsChecked": 3502,
-  "supplierNamed": 2647,
+  "recallsChecked": 3505,
+  "supplierNamed": 2648,
   "waiting": 0,
   "sharedSuppliers": 169,
   "matchesLastYear": 180,
@@ -2345,6 +2345,19 @@
    "inHouse": true
   },
   {
+   "id": "26V-780",
+   "campno": "26V780000",
+   "date": "2026-11-24",
+   "carmaker": "PACCAR Incorporated",
+   "part": "Steer arm and tie rod fasteners",
+   "units": 123,
+   "reportFile": "RCLRPT-26V780-6963.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V780-6963.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V780",
+   "supplier": "All State Fastener",
+   "inHouse": false
+  },
+  {
    "id": "26V-778",
    "campno": "26V778000",
    "date": "2026-11-24",
@@ -2758,19 +2771,6 @@
    "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V732-3786.pdf",
    "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V732",
    "supplier": "Bader de Mexico de C V",
-   "inHouse": false
-  },
-  {
-   "id": "26V-730",
-   "campno": "26V730000",
-   "date": "2026-11-03",
-   "carmaker": "Harley-Davidson Motor",
-   "part": "Sensor, Gear Position",
-   "units": 21643,
-   "reportFile": "RCLRPT-26V730-3248.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V730-3248.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V730",
-   "supplier": "SSI Technologies",
    "inHouse": false
   }
  ]

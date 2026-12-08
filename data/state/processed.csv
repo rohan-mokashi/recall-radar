@@ -3725,6 +3725,7 @@ campno,report_date,status,first_seen,last_checked,resolved,attempts,report_file,
 26V777000,2026-11-24,supplier,2026-12-05,2026-12-05,backfill,1,RCLRPT-26V777-3684.pdf,
 26V778000,2026-11-24,supplier,2026-12-05,2026-12-05,backfill,1,RCLRPT-26V778-0845.pdf,
 26V779000,2026-11-24,no_supplier,2026-12-05,2026-12-05,backfill,1,RCLRPT-26V779-7778.pdf,supplier field left blank (or not readable by the rules)
+26V780000,2026-11-24,supplier,2026-12-08,2026-12-08,2026-12-08,1,RCLRPT-26V780-6963.pdf,
 26V781000,2026-11-24,supplier,2026-12-05,2026-12-05,backfill,1,RCLRPT-26V781-7294.pdf,
 26V782000,2026-11-24,supplier,2026-12-05,2026-12-05,backfill,1,RCLRPT-26V782-9154.pdf,
 26V783000,2026-11-25,no_supplier,2026-12-05,2026-12-05,backfill,1,RCLRPT-26V783-5665.pdf,supplier field left blank (or not readable by the rules)
@@ -3733,7 +3734,9 @@ campno,report_date,status,first_seen,last_checked,resolved,attempts,report_file,
 26V786000,2026-11-25,no_supplier,2026-12-05,2026-12-05,backfill,1,RCLRPT-26V786-0662.pdf,supplier field left blank (or not readable by the rules)
 26V787000,2026-11-25,no_supplier,2026-12-05,2026-12-05,backfill,1,RCLRPT-26V787-4130.pdf,supplier field left blank (or not readable by the rules)
 26V788000,2026-11-25,supplier,2026-12-05,2026-12-05,backfill,1,RCLRPT-26V788-8884.pdf,
+26V789000,2026-11-27,no_supplier,2026-12-08,2026-12-08,2026-12-08,1,RCLRPT-26V789-9623.pdf,supplier field left blank (or not readable by the rules)
 26V790000,2026-11-27,no_supplier,2026-12-05,2026-12-05,backfill,1,RCLRPT-26V790-4878.pdf,supplier field left blank (or not readable by the rules)
 26V792000,2026-11-30,supplier,2026-12-05,2026-12-05,backfill,1,RCLRPT-26V792-6717.pdf,
 26V793000,2026-12-01,supplier,2026-12-05,2026-12-05,backfill,1,RCLRPT-26V793-7529.pdf,
 26V794000,2026-12-01,no_supplier,2026-12-05,2026-12-05,backfill,1,RCLRPT-26V794-2145.pdf,supplier field left blank (or not readable by the rules)
+26V796000,2026-12-03,no_supplier,2026-12-08,2026-12-08,2026-12-08,1,RCLRPT-26V796-9542.pdf,supplier field left blank (or not readable by the rules)
