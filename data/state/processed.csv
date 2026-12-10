@@ -3736,7 +3736,11 @@ campno,report_date,status,first_seen,last_checked,resolved,attempts,report_file,
 26V788000,2026-11-25,supplier,2026-12-05,2026-12-05,backfill,1,RCLRPT-26V788-8884.pdf,
 26V789000,2026-11-27,no_supplier,2026-12-08,2026-12-08,2026-12-08,1,RCLRPT-26V789-9623.pdf,supplier field left blank (or not readable by the rules)
 26V790000,2026-11-27,no_supplier,2026-12-05,2026-12-05,backfill,1,RCLRPT-26V790-4878.pdf,supplier field left blank (or not readable by the rules)
+26V791000,2026-11-30,supplier,2026-12-10,2026-12-10,2026-12-10,1,RCLRPT-26V791-4434.pdf,
 26V792000,2026-11-30,supplier,2026-12-05,2026-12-05,backfill,1,RCLRPT-26V792-6717.pdf,
 26V793000,2026-12-01,supplier,2026-12-05,2026-12-05,backfill,1,RCLRPT-26V793-7529.pdf,
 26V794000,2026-12-01,no_supplier,2026-12-05,2026-12-05,backfill,1,RCLRPT-26V794-2145.pdf,supplier field left blank (or not readable by the rules)
+26V795000,2026-12-03,supplier,2026-12-10,2026-12-10,2026-12-10,1,RCLRPT-26V795-8800.pdf,
 26V796000,2026-12-03,no_supplier,2026-12-08,2026-12-08,2026-12-08,1,RCLRPT-26V796-9542.pdf,supplier field left blank (or not readable by the rules)
+26V798000,2026-12-04,no_supplier,2026-12-10,2026-12-10,2026-12-10,1,RCLRPT-26V798-0778.pdf,supplier field left blank (or not readable by the rules)
+26V799000,2026-12-04,no_supplier,2026-12-10,2026-12-10,2026-12-10,1,RCLRPT-26V799-1903.pdf,supplier field left blank (or not readable by the rules)

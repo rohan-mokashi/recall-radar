@@ -1,15 +1,46 @@
 {
- "generated": "2026-12-08",
+ "generated": "2026-12-10",
  "minAlertUnits": 1000,
  "counts": {
-  "recallsChecked": 3505,
-  "supplierNamed": 2648,
+  "recallsChecked": 3509,
+  "supplierNamed": 2650,
   "waiting": 0,
   "sharedSuppliers": 169,
-  "matchesLastYear": 180,
+  "matchesLastYear": 176,
   "alertsLastYear": 92
  },
  "matches": [
+  {
+   "id": "26V-795",
+   "campno": "26V795000",
+   "date": "2026-12-03",
+   "carmaker": "REV Recreation Group",
+   "part": "Precision-Plex Multiplex",
+   "units": 250,
+   "reportFile": "RCLRPT-26V795-8800.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V795-8800.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V795",
+   "supplier": "PRECISION CIRCUITS",
+   "supplierAsWritten": "PRECISION CIRCUITS INC.",
+   "models": "2025–2027 Fleetwood Altitude; 2025–2027 Holiday Rambler Incline",
+   "alerted": false,
+   "earlier": [
+    {
+     "id": "23V-664",
+     "campno": "23V664000",
+     "date": "2023-09-29",
+     "carmaker": "Brinkley RV",
+     "part": "Power Control System",
+     "units": 143,
+     "reportFile": "RCLRPT-23V664-6989.PDF",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2023/RCLRPT-23V664-6989.PDF",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=23V664"
+    }
+   ],
+   "moreEarlier": 0,
+   "earlierCarmakers": 1,
+   "sameAreaOtherPart": 1
+  },
   {
    "id": "26V-774",
    "campno": "26V774000",
@@ -2219,40 +2250,22 @@
    "moreEarlier": 0,
    "earlierCarmakers": 1,
    "sameAreaOtherPart": 0
-  },
-  {
-   "id": "26V-616",
-   "campno": "26V616000",
-   "date": "2026-09-24",
-   "carmaker": "Grand Design RV",
-   "part": "SOLAR CHARGER MPPT 60A WALL MOUNT W/ BLUETOOTH APP",
-   "units": 16075,
-   "reportFile": "RCLRPT-26V616-5975.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V616-5975.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V616",
-   "supplier": "Lippert",
-   "supplierAsWritten": "Lippert Components",
-   "models": "2024–2027 Grand Design Reflection",
-   "alerted": true,
-   "earlier": [
-    {
-     "id": "26V-183",
-     "campno": "26V183000",
-     "date": "2026-03-24",
-     "carmaker": "Storyteller Overland",
-     "part": "Capsule Entry Door",
-     "units": 74,
-     "reportFile": "RCLRPT-26V183-0482.pdf",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V183-0482.pdf",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V183"
-    }
-   ],
-   "moreEarlier": 0,
-   "earlierCarmakers": 1,
-   "sameAreaOtherPart": 0
   }
  ],
  "latest": [
+  {
+   "id": "26V-795",
+   "campno": "26V795000",
+   "date": "2026-12-03",
+   "carmaker": "REV Recreation Group",
+   "part": "Precision-Plex Multiplex",
+   "units": 250,
+   "reportFile": "RCLRPT-26V795-8800.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V795-8800.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V795",
+   "supplier": "PRECISION CIRCUITS",
+   "inHouse": false
+  },
   {
    "id": "26V-793",
    "campno": "26V793000",
@@ -2278,6 +2291,19 @@
    "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V792",
    "supplier": "S&H Metal Products",
    "inHouse": false
+  },
+  {
+   "id": "26V-791",
+   "campno": "26V791000",
+   "date": "2026-11-30",
+   "carmaker": "Mercedes-Benz / Daimler Vans",
+   "part": "STEERING COLUMN",
+   "units": 145,
+   "reportFile": "RCLRPT-26V791-4434.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V791-4434.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V791",
+   "supplier": "Mercedes-Benz",
+   "inHouse": true
   },
   {
    "id": "26V-788",
@@ -2745,32 +2771,6 @@
    "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V735-0595.pdf",
    "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V735",
    "supplier": "General Motors",
-   "inHouse": false
-  },
-  {
-   "id": "26V-733",
-   "campno": "26V733000",
-   "date": "2026-11-04",
-   "carmaker": "BMW",
-   "part": "Water Pump",
-   "units": 720796,
-   "reportFile": "RCLRPT-26V733-8273.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V733-8273.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V733",
-   "supplier": "Peirburg Pump Technology",
-   "inHouse": false
-  },
-  {
-   "id": "26V-732",
-   "campno": "26V732000",
-   "date": "2026-11-04",
-   "carmaker": "Volkswagen Group",
-   "part": "Backrest trim",
-   "units": 3914,
-   "reportFile": "RCLRPT-26V732-3786.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V732-3786.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V732",
-   "supplier": "Bader de Mexico de C V",
    "inHouse": false
   }
  ]
