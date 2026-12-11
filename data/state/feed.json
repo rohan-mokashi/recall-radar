@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-10",
+ "generated": "2026-12-11",
  "minAlertUnits": 1000,
  "counts": {
-  "recallsChecked": 3509,
-  "supplierNamed": 2650,
-  "waiting": 0,
+  "recallsChecked": 3511,
+  "supplierNamed": 2651,
+  "waiting": 1,
   "sharedSuppliers": 169,
-  "matchesLastYear": 176,
+  "matchesLastYear": 175,
   "alertsLastYear": 92
  },
  "matches": [
@@ -2475,6 +2475,19 @@
    "inHouse": false
   },
   {
+   "id": "26V-770",
+   "campno": "26V770000",
+   "date": "2026-11-23",
+   "carmaker": "Mitsubishi",
+   "part": "Meter cluster",
+   "units": 244,
+   "reportFile": "RCLRPT-26V770-8110.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V770-8110.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V770",
+   "supplier": "Aumovio",
+   "inHouse": false
+  },
+  {
    "id": "26V-767",
    "campno": "26V767000",
    "date": "2026-11-20",
@@ -2758,19 +2771,6 @@
    "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V737-0181.pdf",
    "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V737",
    "supplier": "Cummins",
-   "inHouse": false
-  },
-  {
-   "id": "26V-735",
-   "campno": "26V735000",
-   "date": "2026-11-05",
-   "carmaker": "Honda",
-   "part": "DATA FILE-ELEK BRK BOOS CONT Brake Control Module",
-   "units": 14648,
-   "reportFile": "RCLRPT-26V735-0595.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V735-0595.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V735",
-   "supplier": "General Motors",
    "inHouse": false
   }
  ]
