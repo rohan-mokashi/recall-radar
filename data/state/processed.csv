@@ -3745,4 +3745,5 @@ campno,report_date,status,first_seen,last_checked,resolved,attempts,report_file,
 26V796000,2026-12-03,no_supplier,2026-12-08,2026-12-08,2026-12-08,1,RCLRPT-26V796-9542.pdf,supplier field left blank (or not readable by the rules)
 26V798000,2026-12-04,no_supplier,2026-12-10,2026-12-10,2026-12-10,1,RCLRPT-26V798-0778.pdf,supplier field left blank (or not readable by the rules)
 26V799000,2026-12-04,no_supplier,2026-12-10,2026-12-10,2026-12-10,1,RCLRPT-26V799-1903.pdf,supplier field left blank (or not readable by the rules)
-26V800000,2026-12-04,waiting,2026-12-11,2026-12-11,,1,,error: HTTPError
+26V800000,2026-12-04,supplier,2026-12-11,2026-12-12,2026-12-12,2,RCLRPT-26V800-3720.pdf,
+26V803000,2026-12-08,supplier,2026-12-12,2026-12-12,2026-12-12,1,RCLRPT-26V803-1873.pdf,

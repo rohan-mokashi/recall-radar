@@ -1,15 +1,90 @@
 {
- "generated": "2026-12-11",
+ "generated": "2026-12-12",
  "minAlertUnits": 1000,
  "counts": {
-  "recallsChecked": 3511,
-  "supplierNamed": 2651,
-  "waiting": 1,
+  "recallsChecked": 3512,
+  "supplierNamed": 2653,
+  "waiting": 0,
   "sharedSuppliers": 169,
-  "matchesLastYear": 175,
-  "alertsLastYear": 92
+  "matchesLastYear": 174,
+  "alertsLastYear": 91
  },
  "matches": [
+  {
+   "id": "26V-803",
+   "campno": "26V803000",
+   "date": "2026-12-08",
+   "carmaker": "Lucid USA",
+   "part": "Passenger Airbag",
+   "units": 27826,
+   "reportFile": "RCLRPT-26V803-1873.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V803-1873.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V803",
+   "supplier": "Joyson Safety Systems",
+   "supplierAsWritten": "Joyson Safety Systems",
+   "models": "2022–2026 Lucid Air",
+   "alerted": true,
+   "earlier": [
+    {
+     "id": "26V-611",
+     "campno": "26V611000",
+     "date": "2026-09-24",
+     "carmaker": "GM",
+     "part": "Roof Rail Airbag",
+     "units": 1559,
+     "reportFile": "RCLRPT-26V611-3336.pdf",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V611-3336.pdf",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V611"
+    },
+    {
+     "id": "26V-325",
+     "campno": "26V325000",
+     "date": "2026-05-21",
+     "carmaker": "GM",
+     "part": "Roof Rail Airbag",
+     "units": 4315,
+     "reportFile": "RCLRPT-26V325-1180.pdf",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V325-1180.pdf",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V325"
+    },
+    {
+     "id": "26V-199",
+     "campno": "26V199000",
+     "date": "2026-03-27",
+     "carmaker": "Mercedes-Benz / Daimler Vans",
+     "part": "FRONT PASSENGER AIRBAG",
+     "units": 932,
+     "reportFile": "RCLRPT-26V199-1493.pdf",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V199-1493.pdf",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V199"
+    },
+    {
+     "id": "26V-166",
+     "campno": "26V166000",
+     "date": "2026-03-19",
+     "carmaker": "GM",
+     "part": "Roof Rail Airbag",
+     "units": 2819,
+     "reportFile": "RCLRPT-26V166-6823.pdf",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V166-6823.pdf",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V166"
+    },
+    {
+     "id": "25V-824",
+     "campno": "25V824000",
+     "date": "2025-12-01",
+     "carmaker": "FCA / Stellantis",
+     "part": "Airbag",
+     "units": 1589,
+     "reportFile": "RCLRPT-25V824-0847.pdf",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V824-0847.pdf",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=25V824"
+    }
+   ],
+   "moreEarlier": 20,
+   "earlierCarmakers": 9,
+   "sameAreaOtherPart": 2
+  },
   {
    "id": "26V-795",
    "campno": "26V795000",
@@ -2219,40 +2294,35 @@
    "moreEarlier": 0,
    "earlierCarmakers": 2,
    "sameAreaOtherPart": 0
-  },
-  {
-   "id": "26V-620",
-   "campno": "26V620000",
-   "date": "2026-09-28",
-   "carmaker": "Mack Trucks",
-   "part": "MSW",
-   "units": 850,
-   "reportFile": "RCLRPT-26V620-4935.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V620-4935.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V620",
-   "supplier": "Bendix",
-   "supplierAsWritten": "Bendix Commercial Vehicle Systems, LLC",
-   "models": "2026–2027 Mack Anthem An (4); 2026–2027 Mack Pioneer Pr (4)",
-   "alerted": false,
-   "earlier": [
-    {
-     "id": "26V-619",
-     "campno": "26V619000",
-     "date": "2026-09-28",
-     "carmaker": "Volvo",
-     "part": "MSW",
-     "units": 392,
-     "reportFile": "RCLRPT-26V619-8062.pdf",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V619-8062.pdf",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V619"
-    }
-   ],
-   "moreEarlier": 0,
-   "earlierCarmakers": 1,
-   "sameAreaOtherPart": 0
   }
  ],
  "latest": [
+  {
+   "id": "26V-803",
+   "campno": "26V803000",
+   "date": "2026-12-08",
+   "carmaker": "Lucid USA",
+   "part": "Passenger Airbag",
+   "units": 27826,
+   "reportFile": "RCLRPT-26V803-1873.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V803-1873.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V803",
+   "supplier": "Joyson Safety Systems",
+   "inHouse": false
+  },
+  {
+   "id": "26V-800",
+   "campno": "26V800000",
+   "date": "2026-12-04",
+   "carmaker": "E-One Incorporated",
+   "part": "ASSY HSBD CVR 155LX50W SLIDE, HSBD COV GENERIC ROL",
+   "units": 88,
+   "reportFile": "RCLRPT-26V800-3720.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V800-3720.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V800",
+   "supplier": "E-ONE",
+   "inHouse": false
+  },
   {
    "id": "26V-795",
    "campno": "26V795000",
@@ -2744,32 +2814,6 @@
    "reportFile": "RCLRPT-26V741-4636.pdf",
    "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V741-4636.pdf",
    "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V741",
-   "supplier": "Cummins",
-   "inHouse": false
-  },
-  {
-   "id": "26V-738",
-   "campno": "26V738000",
-   "date": "2026-11-06",
-   "carmaker": "Altec Industries",
-   "part": "Hex Head Capscrew",
-   "units": 3083,
-   "reportFile": "RCLRPT-26V738-8298.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V738-8298.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V738",
-   "supplier": "Altec",
-   "inHouse": true
-  },
-  {
-   "id": "26V-737",
-   "campno": "26V737000",
-   "date": "2026-11-06",
-   "carmaker": "Daimler Trucks",
-   "part": "176MXL",
-   "units": 3894,
-   "reportFile": "RCLRPT-26V737-0181.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V737-0181.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V737",
    "supplier": "Cummins",
    "inHouse": false
   }
