@@ -1,15 +1,77 @@
 {
- "generated": "2026-12-12",
+ "generated": "2026-12-13",
  "minAlertUnits": 1000,
  "counts": {
-  "recallsChecked": 3512,
-  "supplierNamed": 2653,
+  "recallsChecked": 3517,
+  "supplierNamed": 2658,
   "waiting": 0,
   "sharedSuppliers": 169,
-  "matchesLastYear": 174,
-  "alertsLastYear": 91
+  "matchesLastYear": 175,
+  "alertsLastYear": 93
  },
  "matches": [
+  {
+   "id": "26V-806",
+   "campno": "26V806000",
+   "date": "2026-12-10",
+   "carmaker": "International Motors",
+   "part": "STEERTEK NXT",
+   "units": 1473,
+   "reportFile": "RCLRPT-26V806-9115.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V806-9115.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V806",
+   "supplier": "Hendrickson",
+   "supplierAsWritten": "Hendrickson",
+   "models": "2026–2028 Ic Bus Cesb",
+   "alerted": true,
+   "earlier": [
+    {
+     "id": "26V-767",
+     "campno": "26V767000",
+     "date": "2026-11-20",
+     "carmaker": "Blue Bird Body",
+     "part": "STEER AXLE",
+     "units": 199,
+     "reportFile": "RCLRPT-26V767-3009.pdf",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V767-3009.pdf",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V767"
+    }
+   ],
+   "moreEarlier": 0,
+   "earlierCarmakers": 1,
+   "sameAreaOtherPart": 0
+  },
+  {
+   "id": "26V-804",
+   "campno": "26V804000",
+   "date": "2026-12-10",
+   "carmaker": "International Motors",
+   "part": "STEERTEK NXT",
+   "units": 4556,
+   "reportFile": "RCLRPT-26V804-7425.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V804-7425.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V804",
+   "supplier": "Hendrickson",
+   "supplierAsWritten": "Hendrickson",
+   "models": "2027 Ic Bus Cecb; 2026–2027 International Lt; 2026–2027 International Mv; 2026–2027 International Rh",
+   "alerted": true,
+   "earlier": [
+    {
+     "id": "26V-767",
+     "campno": "26V767000",
+     "date": "2026-11-20",
+     "carmaker": "Blue Bird Body",
+     "part": "STEER AXLE",
+     "units": 199,
+     "reportFile": "RCLRPT-26V767-3009.pdf",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V767-3009.pdf",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V767"
+    }
+   ],
+   "moreEarlier": 0,
+   "earlierCarmakers": 1,
+   "sameAreaOtherPart": 0
+  },
   {
    "id": "26V-803",
    "campno": "26V803000",
@@ -84,6 +146,37 @@
    "moreEarlier": 20,
    "earlierCarmakers": 9,
    "sameAreaOtherPart": 2
+  },
+  {
+   "id": "26V-797",
+   "campno": "26V797000",
+   "date": "2026-12-03",
+   "carmaker": "Daimler Trucks",
+   "part": "Inverter-EB2, ACCELERA",
+   "units": 217,
+   "reportFile": "RCLRPT-26V797-3905.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V797-3905.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V797",
+   "supplier": "Cummins",
+   "supplierAsWritten": "Accelera By Cummins",
+   "models": "2026–2027 Thomas Built Buses Saf-T-Liner C2 Jouley",
+   "alerted": false,
+   "earlier": [
+    {
+     "id": "25V-181",
+     "campno": "25V181000",
+     "date": "2025-03-24",
+     "carmaker": "PACCAR Incorporated",
+     "part": "Power Control and Accessory Subsystem (PCAS)",
+     "units": 238,
+     "reportFile": "RCLRPT-25V181-8068.PDF",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V181-8068.PDF",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=25V181"
+    }
+   ],
+   "moreEarlier": 0,
+   "earlierCarmakers": 1,
+   "sameAreaOtherPart": 0
   },
   {
    "id": "26V-795",
@@ -2146,157 +2239,35 @@
    "moreEarlier": 0,
    "earlierCarmakers": 3,
    "sameAreaOtherPart": 12
-  },
-  {
-   "id": "26V-632",
-   "campno": "26V632000",
-   "date": "2026-10-01",
-   "carmaker": "Daimler Trucks",
-   "part": "Headlamp",
-   "units": 30,
-   "reportFile": "RCLRPT-26V632-9901.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V632-9901.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V632",
-   "supplier": "Grote",
-   "supplierAsWritten": "Grote Industries",
-   "models": "2027 Thomas Built Buses Saf-T-Liner C2; 2027 Thomas Built Buses Saf-T-Liner C2 Jouley",
-   "alerted": false,
-   "earlier": [
-    {
-     "id": "26V-513",
-     "campno": "26V513000",
-     "date": "2026-08-06",
-     "carmaker": "Volvo",
-     "part": "Lamp",
-     "units": 2071,
-     "reportFile": "RCLRPT-26V513-2145.pdf",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V513-2145.pdf",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V513"
-    },
-    {
-     "id": "26V-515",
-     "campno": "26V515000",
-     "date": "2026-08-06",
-     "carmaker": "Mack Trucks",
-     "part": "Lamp",
-     "units": 513,
-     "reportFile": "RCLRPT-26V515-5089.pdf",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V515-5089.pdf",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V515"
-    },
-    {
-     "id": "25V-756",
-     "campno": "25V756000",
-     "date": "2025-11-03",
-     "carmaker": "Mack Trucks",
-     "part": "Headlight",
-     "units": 6541,
-     "reportFile": "RCLRPT-25V756-7985.pdf",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V756-7985.pdf",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=25V756"
-    },
-    {
-     "id": "25V-757",
-     "campno": "25V757000",
-     "date": "2025-11-03",
-     "carmaker": "Volvo",
-     "part": "Lamp",
-     "units": 1465,
-     "reportFile": "RCLRPT-25V757-7957.pdf",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V757-7957.pdf",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=25V757"
-    }
-   ],
-   "moreEarlier": 0,
-   "earlierCarmakers": 2,
-   "sameAreaOtherPart": 0
-  },
-  {
-   "id": "26V-627",
-   "campno": "26V627000",
-   "date": "2026-09-30",
-   "carmaker": "Highland Ridge RV",
-   "part": "SCREW,PAN QUAD 8.00X1.00 TEK2 BLK",
-   "units": 489,
-   "reportFile": "RCLRPT-26V627-4611.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V627-4611.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V627",
-   "supplier": "GLOBAL LINK DISTRIBUTION",
-   "supplierAsWritten": "GLOBAL LINK DISTRIBUTION,CORP.",
-   "models": "2022–2024 Highland Ridge Tt Range Lite Air",
-   "alerted": false,
-   "earlier": [
-    {
-     "id": "26V-626",
-     "campno": "26V626000",
-     "date": "2026-09-30",
-     "carmaker": "Starcraft RV",
-     "part": "SCREW,PAN QUAD 8.00X1.00 TEK2 BLK",
-     "units": 552,
-     "reportFile": "RCLRPT-26V626-7315.pdf",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V626-7315.pdf",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V626"
-    }
-   ],
-   "moreEarlier": 0,
-   "earlierCarmakers": 1,
-   "sameAreaOtherPart": 1
-  },
-  {
-   "id": "26V-622",
-   "campno": "26V622000",
-   "date": "2026-09-29",
-   "carmaker": "FCA / Stellantis",
-   "part": "Front seat back",
-   "units": 5,
-   "reportFile": "RCLRPT-26V622-0796.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V622-0796.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V622",
-   "supplier": "Adient",
-   "supplierAsWritten": "ADIENT US LLC",
-   "models": "2026 RAM 1500",
-   "alerted": false,
-   "earlier": [
-    {
-     "id": "26V-545",
-     "campno": "26V545000",
-     "date": "2026-08-21",
-     "carmaker": "Kia",
-     "part": "CUSHION ASSY-FR SEAT, RH",
-     "units": 21290,
-     "reportFile": "RCLRPT-26V545-1489.pdf",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V545-1489.pdf",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V545"
-    },
-    {
-     "id": "25V-492",
-     "campno": "25V492000",
-     "date": "2025-07-28",
-     "carmaker": "Porsche Cars North America",
-     "part": "Front Seat Airbag",
-     "units": 3,
-     "reportFile": "RCLRPT-25V492-6232.pdf",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V492-6232.pdf",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=25V492"
-    },
-    {
-     "id": "23V-035",
-     "campno": "23V035000",
-     "date": "2023-01-29",
-     "carmaker": "Kia",
-     "part": "WIRE ASSY-RR SEAT CUSHION, LH",
-     "units": 31943,
-     "reportFile": "RCLRPT-23V035-6346.PDF",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2023/RCLRPT-23V035-6346.PDF",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=23V035"
-    }
-   ],
-   "moreEarlier": 0,
-   "earlierCarmakers": 2,
-   "sameAreaOtherPart": 0
   }
  ],
  "latest": [
+  {
+   "id": "26V-806",
+   "campno": "26V806000",
+   "date": "2026-12-10",
+   "carmaker": "International Motors",
+   "part": "STEERTEK NXT",
+   "units": 1473,
+   "reportFile": "RCLRPT-26V806-9115.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V806-9115.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V806",
+   "supplier": "Hendrickson",
+   "inHouse": false
+  },
+  {
+   "id": "26V-804",
+   "campno": "26V804000",
+   "date": "2026-12-10",
+   "carmaker": "International Motors",
+   "part": "STEERTEK NXT",
+   "units": 4556,
+   "reportFile": "RCLRPT-26V804-7425.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V804-7425.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V804",
+   "supplier": "Hendrickson",
+   "inHouse": false
+  },
   {
    "id": "26V-803",
    "campno": "26V803000",
@@ -2311,6 +2282,32 @@
    "inHouse": false
   },
   {
+   "id": "26V-802",
+   "campno": "26V802000",
+   "date": "2026-12-08",
+   "carmaker": "FCA / Stellantis",
+   "part": "LATCH",
+   "units": 137,
+   "reportFile": "RCLRPT-26V802-6437.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V802-6437.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V802",
+   "supplier": "Proma Industrie",
+   "inHouse": false
+  },
+  {
+   "id": "26V-801",
+   "campno": "26V801000",
+   "date": "2026-12-04",
+   "carmaker": "Ineos Automotive Americas",
+   "part": "Bolt Caliper M12",
+   "units": 17,
+   "reportFile": "RCLRPT-26V801-7245.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V801-7245.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V801",
+   "supplier": "INEOS AUTOMOTIVE",
+   "inHouse": true
+  },
+  {
    "id": "26V-800",
    "campno": "26V800000",
    "date": "2026-12-04",
@@ -2321,6 +2318,19 @@
    "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V800-3720.pdf",
    "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V800",
    "supplier": "E-ONE",
+   "inHouse": false
+  },
+  {
+   "id": "26V-797",
+   "campno": "26V797000",
+   "date": "2026-12-03",
+   "carmaker": "Daimler Trucks",
+   "part": "Inverter-EB2, ACCELERA",
+   "units": 217,
+   "reportFile": "RCLRPT-26V797-3905.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V797-3905.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V797",
+   "supplier": "Cummins",
    "inHouse": false
   },
   {
@@ -2749,71 +2759,6 @@
    "reportFile": "RCLRPT-26V747-0701.pdf",
    "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V747-0701.pdf",
    "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V747",
-   "supplier": "Cummins",
-   "inHouse": false
-  },
-  {
-   "id": "26V-745",
-   "campno": "26V745000",
-   "date": "2026-11-12",
-   "carmaker": "Winnebago Towable",
-   "part": "Label - Federal Tag",
-   "units": 18,
-   "reportFile": "RCLRPT-26V745-4789.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V745-4789.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V745",
-   "supplier": "Winnebago of Indiana",
-   "inHouse": false
-  },
-  {
-   "id": "26V-744",
-   "campno": "26V744000",
-   "date": "2026-11-11",
-   "carmaker": "PACCAR Incorporated",
-   "part": "Forward Looking Radar",
-   "units": 6185,
-   "reportFile": "RCLRPT-26V744-0157.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V744-0157.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V744",
-   "supplier": "Bendix",
-   "inHouse": false
-  },
-  {
-   "id": "26V-743",
-   "campno": "26V743000",
-   "date": "2026-11-11",
-   "carmaker": "PACCAR Incorporated",
-   "part": "Driveshaft Specifications",
-   "units": 982,
-   "reportFile": "RCLRPT-26V743-5098.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V743-5098.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V743",
-   "supplier": "Meritor",
-   "inHouse": false
-  },
-  {
-   "id": "26V-742",
-   "campno": "26V742000",
-   "date": "2026-11-11",
-   "carmaker": "Indian Motorcycle",
-   "part": "SPEEDO-PGM,IND,500K,BLK,V3.0",
-   "units": 290,
-   "reportFile": "RCLRPT-26V742-2934.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V742-2934.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V742",
-   "supplier": "Aumovio",
-   "inHouse": false
-  },
-  {
-   "id": "26V-741",
-   "campno": "26V741000",
-   "date": "2026-11-10",
-   "carmaker": "New Flyer of America",
-   "part": "Engine, L9",
-   "units": 1182,
-   "reportFile": "RCLRPT-26V741-4636.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V741-4636.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V741",
    "supplier": "Cummins",
    "inHouse": false
   }

@@ -1,3 +1,6 @@
 key,sent,kind,campno,supplier,matches
 exposure:26V795000:precision circuits,2026-12-10,small_exposure,26V795000,PRECISION CIRCUITS,23V-664
 exposure:26V803000:joyson safety systems,2026-12-12,exposure,26V803000,Joyson Safety Systems,26V-611 26V-325 26V-199 26V-166 25V-824 25V-592 25V-466 25V-454 25V-432 25V-396 25E-030 25V-088 25V-089 25V-010 24V-938 24V-939 24V-756 24V-643 24V-311 24E-024
+exposure:26V797000:cummins,2026-12-13,small_exposure,26V797000,Cummins,25V-181
+exposure:26V804000:hendrickson,2026-12-13,exposure,26V804000,Hendrickson,26V-767
+exposure:26V806000:hendrickson,2026-12-13,exposure,26V806000,Hendrickson,26V-767
