@@ -2,8 +2,8 @@
  "generated": "2026-12-16",
  "minAlertUnits": 1000,
  "counts": {
-  "recallsChecked": 3521,
-  "supplierNamed": 2662,
+  "recallsChecked": 3522,
+  "supplierNamed": 2663,
   "waiting": 0,
   "sharedSuppliers": 169,
   "matchesLastYear": 176,
@@ -2278,6 +2278,19 @@
    "inHouse": true
   },
   {
+   "id": "26V-811",
+   "campno": "26V811000",
+   "date": "2026-12-11",
+   "carmaker": "Winnebago Industries",
+   "part": "SOFTGOODS INSTL-FRONT",
+   "units": 15,
+   "reportFile": "RCLRPT-26V811-1971.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V811-1971.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V811",
+   "supplier": "Winnebago Motorhomes",
+   "inHouse": false
+  },
+  {
    "id": "26V-810",
    "campno": "26V810000",
    "date": "2026-12-11",
@@ -2770,19 +2783,6 @@
    "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V753",
    "supplier": "Altec",
    "inHouse": true
-  },
-  {
-   "id": "26V-752",
-   "campno": "26V752000",
-   "date": "2026-11-13",
-   "carmaker": "Altec Industries",
-   "part": "Activation Handle",
-   "units": 1100,
-   "reportFile": "RCLRPT-26V752-9494.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V752-9494.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V752",
-   "supplier": "Fluidtech",
-   "inHouse": false
   }
  ]
 }
