@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-16",
+ "generated": "2026-12-17",
  "minAlertUnits": 1000,
  "counts": {
-  "recallsChecked": 3522,
-  "supplierNamed": 2663,
+  "recallsChecked": 3525,
+  "supplierNamed": 2666,
   "waiting": 0,
   "sharedSuppliers": 169,
-  "matchesLastYear": 176,
-  "alertsLastYear": 94
+  "matchesLastYear": 177,
+  "alertsLastYear": 96
  },
  "matches": [
   {
@@ -101,6 +101,17 @@
    "alerted": false,
    "earlier": [
     {
+     "id": "26V-807",
+     "campno": "26V807000",
+     "date": "2026-12-10",
+     "carmaker": "FCA / Stellantis",
+     "part": "Brake Booster Assembly",
+     "units": 24919,
+     "reportFile": "RCLRPT-26V807-0717.pdf",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V807-0717.pdf",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V807"
+    },
+    {
      "id": "26V-602",
      "campno": "26V602000",
      "date": "2026-09-18",
@@ -143,6 +154,48 @@
      "reportFile": "RCLRPT-26V223-8379.pdf",
      "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V223-8379.pdf",
      "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V223"
+    }
+   ],
+   "moreEarlier": 8,
+   "earlierCarmakers": 6,
+   "sameAreaOtherPart": 2
+  },
+  {
+   "id": "26V-807",
+   "campno": "26V807000",
+   "date": "2026-12-10",
+   "carmaker": "FCA / Stellantis",
+   "part": "Brake Booster Assembly",
+   "units": 24919,
+   "reportFile": "RCLRPT-26V807-0717.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V807-0717.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V807",
+   "supplier": "ZF-TRW",
+   "supplierAsWritten": "ZF Group",
+   "models": "2025 RAM 1500",
+   "alerted": true,
+   "earlier": [
+    {
+     "id": "26V-602",
+     "campno": "26V602000",
+     "date": "2026-09-18",
+     "carmaker": "REV Recreation Group",
+     "part": "ABS ECU",
+     "units": 47,
+     "reportFile": "RCLRPT-26V602-1963.pdf",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V602-1963.pdf",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V602"
+    },
+    {
+     "id": "26V-583",
+     "campno": "26V583000",
+     "date": "2026-09-09",
+     "carmaker": "Daimler Trucks",
+     "part": "Single ABS Modulator Valve",
+     "units": 2404,
+     "reportFile": "RCLRPT-26V583-2664.pdf",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V583-2664.pdf",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V583"
     },
     {
      "id": "25V-594",
@@ -154,11 +207,22 @@
      "reportFile": "RCLRPT-25V594-0234.pdf",
      "reportUrl": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V594-0234.pdf",
      "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=25V594"
+    },
+    {
+     "id": "23V-073",
+     "campno": "23V073000",
+     "date": "2023-02-10",
+     "carmaker": "Daimler Trucks",
+     "part": "Single ABS Modulator Valve",
+     "units": 70167,
+     "reportFile": "RCLRPT-23V073-7704.PDF",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2023/RCLRPT-23V073-7704.PDF",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=23V073"
     }
    ],
-   "moreEarlier": 7,
-   "earlierCarmakers": 6,
-   "sameAreaOtherPart": 2
+   "moreEarlier": 0,
+   "earlierCarmakers": 3,
+   "sameAreaOtherPart": 0
   },
   {
    "id": "26V-806",
@@ -190,6 +254,81 @@
    "moreEarlier": 0,
    "earlierCarmakers": 1,
    "sameAreaOtherPart": 0
+  },
+  {
+   "id": "26V-805",
+   "campno": "26V805000",
+   "date": "2026-12-10",
+   "carmaker": "FCA / Stellantis",
+   "part": "Left Side Curtain",
+   "units": 62874,
+   "reportFile": "RCLRPT-26V805-4249.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V805-4249.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V805",
+   "supplier": "Joyson Safety Systems",
+   "supplierAsWritten": "Joyson Safety Systems",
+   "models": "2018–2020 RAM 1500; 2018–2020 RAM 2500; 2018–2020 RAM 3500",
+   "alerted": true,
+   "earlier": [
+    {
+     "id": "26V-611",
+     "campno": "26V611000",
+     "date": "2026-09-24",
+     "carmaker": "GM",
+     "part": "Roof Rail Airbag",
+     "units": 1559,
+     "reportFile": "RCLRPT-26V611-3336.pdf",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V611-3336.pdf",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V611"
+    },
+    {
+     "id": "26V-325",
+     "campno": "26V325000",
+     "date": "2026-05-21",
+     "carmaker": "GM",
+     "part": "Roof Rail Airbag",
+     "units": 4315,
+     "reportFile": "RCLRPT-26V325-1180.pdf",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V325-1180.pdf",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V325"
+    },
+    {
+     "id": "26V-166",
+     "campno": "26V166000",
+     "date": "2026-03-19",
+     "carmaker": "GM",
+     "part": "Roof Rail Airbag",
+     "units": 2819,
+     "reportFile": "RCLRPT-26V166-6823.pdf",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V166-6823.pdf",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V166"
+    },
+    {
+     "id": "25V-432",
+     "campno": "25V432000",
+     "date": "2025-06-26",
+     "carmaker": "GM",
+     "part": "Roof Rail Airbag",
+     "units": 1658,
+     "reportFile": "RCLRPT-25V432-6608.pdf",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V432-6608.pdf",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=25V432"
+    },
+    {
+     "id": "24V-756",
+     "campno": "24V756000",
+     "date": "2024-10-10",
+     "carmaker": "GM",
+     "part": "Roof Rail Airbag",
+     "units": 2061,
+     "reportFile": "RCLRPT-24V756-4569.PDF",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2024/RCLRPT-24V756-4569.PDF",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=24V756"
+    }
+   ],
+   "moreEarlier": 3,
+   "earlierCarmakers": 3,
+   "sameAreaOtherPart": 15
   },
   {
    "id": "26V-804",
@@ -2144,126 +2283,22 @@
    "moreEarlier": 12,
    "earlierCarmakers": 11,
    "sameAreaOtherPart": 0
-  },
-  {
-   "id": "26V-660",
-   "campno": "26V660000",
-   "date": "2026-10-07",
-   "carmaker": "Daimler Trucks",
-   "part": "Cummins L9 Engine",
-   "units": 2456,
-   "reportFile": "RCLRPT-26V660-5512.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V660-5512.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V660",
-   "supplier": "Cummins",
-   "supplierAsWritten": "Cummins Inc.",
-   "models": "2024–2027 Fccc Xbs; 2022–2027 Fccc Xcm; 2022–2027 Fccc Xcr; 2024–2027 Fccc Xcs +2",
-   "alerted": true,
-   "earlier": [
-    {
-     "id": "25V-205",
-     "campno": "25V205000",
-     "date": "2025-04-02",
-     "carmaker": "Jayco",
-     "part": "L9 Diesel Engine",
-     "units": 34,
-     "reportFile": "RCLRPT-25V205-8292.PDF",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V205-8292.PDF",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=25V205"
-    },
-    {
-     "id": "25V-114",
-     "campno": "25V114000",
-     "date": "2025-02-21",
-     "carmaker": "Shyft Group",
-     "part": "L9 Diesel Engine",
-     "units": 85,
-     "reportFile": "RCLRPT-25V114-8493.PDF",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V114-8493.PDF",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=25V114"
-    },
-    {
-     "id": "25V-052",
-     "campno": "25V052000",
-     "date": "2025-02-03",
-     "carmaker": "Temsa",
-     "part": "Hose, Fuel",
-     "units": 10,
-     "reportFile": "RCLRPT-25V052-3110.PDF",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V052-3110.PDF",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=25V052"
-    },
-    {
-     "id": "25V-053",
-     "campno": "25V053000",
-     "date": "2025-02-03",
-     "carmaker": "New Flyer of America",
-     "part": "Hose, Fuel",
-     "units": 210,
-     "reportFile": "RCLRPT-25V053-4338.PDF",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V053-4338.PDF",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=25V053"
-    },
-    {
-     "id": "24V-789",
-     "campno": "24V789000",
-     "date": "2024-10-23",
-     "carmaker": "PACCAR Incorporated",
-     "part": "Barrel, Pump Tappet",
-     "units": 5690,
-     "reportFile": "RCLRPT-24V789-9845.PDF",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2024/RCLRPT-24V789-9845.PDF",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=24V789"
-    }
-   ],
-   "moreEarlier": 8,
-   "earlierCarmakers": 10,
-   "sameAreaOtherPart": 0
-  },
-  {
-   "id": "26V-653",
-   "campno": "26V653000",
-   "date": "2026-10-06",
-   "carmaker": "Ford",
-   "part": "MBR CTR FLR CS FRT OTR",
-   "units": 20266,
-   "reportFile": "RCLRPT-26V653-6110.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V653-6110.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V653",
-   "supplier": "Visteon",
-   "supplierAsWritten": "VISTEON CORPORATION",
-   "models": "2026 Ford F-150; 2025–2026 Ford F-250 Sd; 2025–2026 Ford F-350 Sd; 2025–2026 Ford F-450 Sd +2",
-   "alerted": true,
-   "earlier": [
-    {
-     "id": "26V-511",
-     "campno": "26V511000",
-     "date": "2026-08-06",
-     "carmaker": "Toyota",
-     "part": "Meter Assy, Combination",
-     "units": 508354,
-     "reportFile": "RCLRPT-26V511-8251.pdf",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V511-8251.pdf",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V511"
-    },
-    {
-     "id": "26V-184",
-     "campno": "26V184000",
-     "date": "2026-03-25",
-     "carmaker": "Volvo",
-     "part": "Instrument Cluster",
-     "units": 115,
-     "reportFile": "RCLRPT-26V184-1105.pdf",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V184-1105.pdf",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V184"
-    }
-   ],
-   "moreEarlier": 0,
-   "earlierCarmakers": 2,
-   "sameAreaOtherPart": 0
   }
  ],
  "latest": [
+  {
+   "id": "26V-818",
+   "campno": "26V818000",
+   "date": "2026-12-15",
+   "carmaker": "Motor Coach Industries",
+   "part": "WCL pendant control",
+   "units": 3882,
+   "reportFile": "RCLRPT-26V818-4925.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V818-4925.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V818",
+   "supplier": "Braun",
+   "inHouse": false
+  },
   {
    "id": "26V-812",
    "campno": "26V812000",
@@ -2330,6 +2365,19 @@
    "inHouse": false
   },
   {
+   "id": "26V-807",
+   "campno": "26V807000",
+   "date": "2026-12-10",
+   "carmaker": "FCA / Stellantis",
+   "part": "Brake Booster Assembly",
+   "units": 24919,
+   "reportFile": "RCLRPT-26V807-0717.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V807-0717.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V807",
+   "supplier": "ZF-TRW",
+   "inHouse": false
+  },
+  {
    "id": "26V-806",
    "campno": "26V806000",
    "date": "2026-12-10",
@@ -2340,6 +2388,19 @@
    "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V806-9115.pdf",
    "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V806",
    "supplier": "Hendrickson",
+   "inHouse": false
+  },
+  {
+   "id": "26V-805",
+   "campno": "26V805000",
+   "date": "2026-12-10",
+   "carmaker": "FCA / Stellantis",
+   "part": "Left Side Curtain",
+   "units": 62874,
+   "reportFile": "RCLRPT-26V805-4249.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V805-4249.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V805",
+   "supplier": "Joyson Safety Systems",
    "inHouse": false
   },
   {
@@ -2744,45 +2805,6 @@
    "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V758",
    "supplier": "Mancor PA",
    "inHouse": false
-  },
-  {
-   "id": "26V-756",
-   "campno": "26V756000",
-   "date": "2026-11-19",
-   "carmaker": "FCA / Stellantis",
-   "part": "ABS Control Module",
-   "units": 82843,
-   "reportFile": "RCLRPT-26V756-7526.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V756-7526.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V756",
-   "supplier": "Aumovio",
-   "inHouse": false
-  },
-  {
-   "id": "26V-754",
-   "campno": "26V754000",
-   "date": "2026-11-17",
-   "carmaker": "ARBOC Specialty Vehicles",
-   "part": "Passenger seat assembly",
-   "units": 10,
-   "reportFile": "RCLRPT-26V754-8110.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V754-8110.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V754",
-   "supplier": "Freedman Seating",
-   "inHouse": false
-  },
-  {
-   "id": "26V-753",
-   "campno": "26V753000",
-   "date": "2026-11-13",
-   "carmaker": "Altec Industries",
-   "part": "Suspension U-bolt",
-   "units": 161,
-   "reportFile": "RCLRPT-26V753-6875.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V753-6875.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V753",
-   "supplier": "Altec",
-   "inHouse": true
   }
  ]
 }
