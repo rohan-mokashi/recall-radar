@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-17",
+ "generated": "2026-12-18",
  "minAlertUnits": 1000,
  "counts": {
-  "recallsChecked": 3525,
-  "supplierNamed": 2666,
+  "recallsChecked": 3528,
+  "supplierNamed": 2669,
   "waiting": 0,
   "sharedSuppliers": 169,
-  "matchesLastYear": 177,
-  "alertsLastYear": 96
+  "matchesLastYear": 173,
+  "alertsLastYear": 94
  },
  "matches": [
   {
@@ -2300,6 +2300,45 @@
    "inHouse": false
   },
   {
+   "id": "26V-815",
+   "campno": "26V815000",
+   "date": "2026-12-14",
+   "carmaker": "Ford",
+   "part": "LP ASY RR HI MT",
+   "units": 1772,
+   "reportFile": "RCLRPT-26V815-8032.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V815-8032.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V815",
+   "supplier": "Ford Motor",
+   "inHouse": true
+  },
+  {
+   "id": "26V-814",
+   "campno": "26V814000",
+   "date": "2026-12-14",
+   "carmaker": "Ford",
+   "part": "Instrument Panel",
+   "units": 343122,
+   "reportFile": "RCLRPT-26V814-5262.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V814-5262.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V814",
+   "supplier": "Enteor",
+   "inHouse": false
+  },
+  {
+   "id": "26V-813",
+   "campno": "26V813000",
+   "date": "2026-12-14",
+   "carmaker": "Ford",
+   "part": "Powertrain Control Module (PCM) Software",
+   "units": 1262,
+   "reportFile": "RCLRPT-26V813-0142.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V813-0142.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V813",
+   "supplier": "Ford Motor",
+   "inHouse": true
+  },
+  {
    "id": "26V-812",
    "campno": "26V812000",
    "date": "2026-12-11",
@@ -2765,45 +2804,6 @@
    "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V762-2261.pdf",
    "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V762",
    "supplier": "ZF-TRW",
-   "inHouse": false
-  },
-  {
-   "id": "26V-760",
-   "campno": "26V760000",
-   "date": "2026-11-19",
-   "carmaker": "FCA / Stellantis",
-   "part": "Engine",
-   "units": 15,
-   "reportFile": "RCLRPT-26V760-8139.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V760-8139.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V760",
-   "supplier": "Component manufactured by FCA US",
-   "inHouse": true
-  },
-  {
-   "id": "26V-759",
-   "campno": "26V759000",
-   "date": "2026-11-19",
-   "carmaker": "Mack Trucks",
-   "part": "STEERING KNUCKLE",
-   "units": 141,
-   "reportFile": "RCLRPT-26V759-8943.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V759-8943.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V759",
-   "supplier": "Mancor PA",
-   "inHouse": false
-  },
-  {
-   "id": "26V-758",
-   "campno": "26V758000",
-   "date": "2026-11-19",
-   "carmaker": "Volvo",
-   "part": "STEERING KNUCKLE",
-   "units": 755,
-   "reportFile": "RCLRPT-26V758-6215.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V758-6215.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V758",
-   "supplier": "Mancor PA",
    "inHouse": false
   }
  ]
