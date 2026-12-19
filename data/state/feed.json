@@ -1,15 +1,57 @@
 {
- "generated": "2026-12-18",
+ "generated": "2026-12-19",
  "minAlertUnits": 1000,
  "counts": {
-  "recallsChecked": 3528,
-  "supplierNamed": 2669,
+  "recallsChecked": 3530,
+  "supplierNamed": 2671,
   "waiting": 0,
   "sharedSuppliers": 169,
-  "matchesLastYear": 173,
-  "alertsLastYear": 94
+  "matchesLastYear": 171,
+  "alertsLastYear": 93
  },
  "matches": [
+  {
+   "id": "26V-824",
+   "campno": "26V824000",
+   "date": "2026-12-16",
+   "carmaker": "Hexagon Purus Systems USA",
+   "part": "ELFA 3.1",
+   "units": 13,
+   "reportFile": "RCLRPT-26V824-3325.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V824-3325.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V824",
+   "supplier": "Cummins",
+   "supplierAsWritten": "Accelera Zero (Cummins)",
+   "models": "2025–2026 Hexagon Purus Hino Le",
+   "alerted": false,
+   "earlier": [
+    {
+     "id": "26V-797",
+     "campno": "26V797000",
+     "date": "2026-12-03",
+     "carmaker": "Daimler Trucks",
+     "part": "Inverter-EB2, ACCELERA",
+     "units": 217,
+     "reportFile": "RCLRPT-26V797-3905.pdf",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V797-3905.pdf",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V797"
+    },
+    {
+     "id": "25V-181",
+     "campno": "25V181000",
+     "date": "2025-03-24",
+     "carmaker": "PACCAR Incorporated",
+     "part": "Power Control and Accessory Subsystem (PCAS)",
+     "units": 238,
+     "reportFile": "RCLRPT-25V181-8068.PDF",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V181-8068.PDF",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=25V181"
+    }
+   ],
+   "moreEarlier": 0,
+   "earlierCarmakers": 2,
+   "sameAreaOtherPart": 0
+  },
   {
    "id": "26V-809",
    "campno": "26V809000",
@@ -2208,84 +2250,35 @@
    "moreEarlier": 12,
    "earlierCarmakers": 11,
    "sameAreaOtherPart": 0
-  },
-  {
-   "id": "26V-661",
-   "campno": "26V661000",
-   "date": "2026-10-08",
-   "carmaker": "Sutphen",
-   "part": "HOSES, LINES/PIPING, AND FITTINGS",
-   "units": 410,
-   "reportFile": "RCLRPT-26V661-1621.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V661-1621.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V661",
-   "supplier": "Cummins",
-   "supplierAsWritten": "Cummins",
-   "models": "2021 Sutphen Fire Truck",
-   "alerted": false,
-   "earlier": [
-    {
-     "id": "26V-660",
-     "campno": "26V660000",
-     "date": "2026-10-07",
-     "carmaker": "Daimler Trucks",
-     "part": "Cummins L9 Engine",
-     "units": 2456,
-     "reportFile": "RCLRPT-26V660-5512.pdf",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V660-5512.pdf",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V660"
-    },
-    {
-     "id": "25V-205",
-     "campno": "25V205000",
-     "date": "2025-04-02",
-     "carmaker": "Jayco",
-     "part": "L9 Diesel Engine",
-     "units": 34,
-     "reportFile": "RCLRPT-25V205-8292.PDF",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V205-8292.PDF",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=25V205"
-    },
-    {
-     "id": "25V-114",
-     "campno": "25V114000",
-     "date": "2025-02-21",
-     "carmaker": "Shyft Group",
-     "part": "L9 Diesel Engine",
-     "units": 85,
-     "reportFile": "RCLRPT-25V114-8493.PDF",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V114-8493.PDF",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=25V114"
-    },
-    {
-     "id": "25V-052",
-     "campno": "25V052000",
-     "date": "2025-02-03",
-     "carmaker": "Temsa",
-     "part": "Hose, Fuel",
-     "units": 10,
-     "reportFile": "RCLRPT-25V052-3110.PDF",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V052-3110.PDF",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=25V052"
-    },
-    {
-     "id": "25V-053",
-     "campno": "25V053000",
-     "date": "2025-02-03",
-     "carmaker": "New Flyer of America",
-     "part": "Hose, Fuel",
-     "units": 210,
-     "reportFile": "RCLRPT-25V053-4338.PDF",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V053-4338.PDF",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=25V053"
-    }
-   ],
-   "moreEarlier": 12,
-   "earlierCarmakers": 11,
-   "sameAreaOtherPart": 0
   }
  ],
  "latest": [
+  {
+   "id": "26V-824",
+   "campno": "26V824000",
+   "date": "2026-12-16",
+   "carmaker": "Hexagon Purus Systems USA",
+   "part": "ELFA 3.1",
+   "units": 13,
+   "reportFile": "RCLRPT-26V824-3325.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V824-3325.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V824",
+   "supplier": "Cummins",
+   "inHouse": false
+  },
+  {
+   "id": "26V-819",
+   "campno": "26V819000",
+   "date": "2026-12-15",
+   "carmaker": "Honda",
+   "part": "STATOR COMP",
+   "units": 1634,
+   "reportFile": "RCLRPT-26V819-6662.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V819-6662.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V819",
+   "supplier": "Mitsuba",
+   "inHouse": false
+  },
   {
    "id": "26V-818",
    "campno": "26V818000",
@@ -2778,32 +2771,6 @@
    "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V766-7165.pdf",
    "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V766",
    "supplier": "Samjin Jeonggong Upper Arm & Knuckle ti",
-   "inHouse": false
-  },
-  {
-   "id": "26V-765",
-   "campno": "26V765000",
-   "date": "2026-11-19",
-   "carmaker": "Honda",
-   "part": "INFLATOR COMP, DR",
-   "units": 810592,
-   "reportFile": "RCLRPT-26V765-0225.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V765-0225.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V765",
-   "supplier": "Takata",
-   "inHouse": false
-  },
-  {
-   "id": "26V-762",
-   "campno": "26V762000",
-   "date": "2026-11-19",
-   "carmaker": "Porsche Cars North America",
-   "part": "Multifunction steering wheel",
-   "units": 14345,
-   "reportFile": "RCLRPT-26V762-2261.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V762-2261.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V762",
-   "supplier": "ZF-TRW",
    "inHouse": false
   }
  ]
