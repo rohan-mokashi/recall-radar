@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-19",
+ "generated": "2026-12-20",
  "minAlertUnits": 1000,
  "counts": {
   "recallsChecked": 3530,
   "supplierNamed": 2671,
   "waiting": 0,
   "sharedSuppliers": 169,
-  "matchesLastYear": 171,
-  "alertsLastYear": 93
+  "matchesLastYear": 169,
+  "alertsLastYear": 91
  },
  "matches": [
   {
