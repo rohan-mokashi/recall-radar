@@ -1,12 +1,12 @@
 {
- "generated": "2026-12-21",
+ "generated": "2026-12-22",
  "minAlertUnits": 1000,
  "counts": {
-  "recallsChecked": 3530,
-  "supplierNamed": 2671,
+  "recallsChecked": 3537,
+  "supplierNamed": 2674,
   "waiting": 0,
   "sharedSuppliers": 169,
-  "matchesLastYear": 169,
+  "matchesLastYear": 170,
   "alertsLastYear": 91
  },
  "matches": [
@@ -50,6 +50,37 @@
    ],
    "moreEarlier": 0,
    "earlierCarmakers": 2,
+   "sameAreaOtherPart": 0
+  },
+  {
+   "id": "26V-820",
+   "campno": "26V820000",
+   "date": "2026-12-16",
+   "carmaker": "BMW",
+   "part": "Rear Seat Backrest Bracket Bolt",
+   "units": 97,
+   "reportFile": "RCLRPT-26V820-1358.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V820-1358.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V820",
+   "supplier": "Yanfeng",
+   "supplierAsWritten": "Yanfeng International Automotive",
+   "models": "2027 BMW X5",
+   "alerted": false,
+   "earlier": [
+    {
+     "id": "26V-394",
+     "campno": "26V394000",
+     "date": "2026-06-18",
+     "carmaker": "GM",
+     "part": "MODULE ASM-FLDG 3RD ROW ST",
+     "units": 14540,
+     "reportFile": "RCLRPT-26V394-6893.pdf",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V394-6893.pdf",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V394"
+    }
+   ],
+   "moreEarlier": 0,
+   "earlierCarmakers": 1,
    "sameAreaOtherPart": 0
   },
   {
@@ -2175,84 +2206,22 @@
    "moreEarlier": 0,
    "earlierCarmakers": 1,
    "sameAreaOtherPart": 2
-  },
-  {
-   "id": "26V-662",
-   "campno": "26V662000",
-   "date": "2026-10-08",
-   "carmaker": "Tiffin Motorhomes",
-   "part": "Cummins L9 Diesel Engine",
-   "units": 177,
-   "reportFile": "RCLRPT-26V662-2815.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V662-2815.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V662",
-   "supplier": "Cummins",
-   "supplierAsWritten": "Cummins, Inc",
-   "models": "2022–2025 Tiffin Allegro Bus; 2022–2025 Tiffin Phaeton",
-   "alerted": false,
-   "earlier": [
-    {
-     "id": "26V-661",
-     "campno": "26V661000",
-     "date": "2026-10-08",
-     "carmaker": "Sutphen",
-     "part": "HOSES, LINES/PIPING, AND FITTINGS",
-     "units": 410,
-     "reportFile": "RCLRPT-26V661-1621.pdf",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V661-1621.pdf",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V661"
-    },
-    {
-     "id": "26V-660",
-     "campno": "26V660000",
-     "date": "2026-10-07",
-     "carmaker": "Daimler Trucks",
-     "part": "Cummins L9 Engine",
-     "units": 2456,
-     "reportFile": "RCLRPT-26V660-5512.pdf",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V660-5512.pdf",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V660"
-    },
-    {
-     "id": "25V-205",
-     "campno": "25V205000",
-     "date": "2025-04-02",
-     "carmaker": "Jayco",
-     "part": "L9 Diesel Engine",
-     "units": 34,
-     "reportFile": "RCLRPT-25V205-8292.PDF",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V205-8292.PDF",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=25V205"
-    },
-    {
-     "id": "25V-114",
-     "campno": "25V114000",
-     "date": "2025-02-21",
-     "carmaker": "Shyft Group",
-     "part": "L9 Diesel Engine",
-     "units": 85,
-     "reportFile": "RCLRPT-25V114-8493.PDF",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V114-8493.PDF",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=25V114"
-    },
-    {
-     "id": "25V-052",
-     "campno": "25V052000",
-     "date": "2025-02-03",
-     "carmaker": "Temsa",
-     "part": "Hose, Fuel",
-     "units": 10,
-     "reportFile": "RCLRPT-25V052-3110.PDF",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V052-3110.PDF",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=25V052"
-    }
-   ],
-   "moreEarlier": 12,
-   "earlierCarmakers": 11,
-   "sameAreaOtherPart": 0
   }
  ],
  "latest": [
+  {
+   "id": "26V-837",
+   "campno": "26V837000",
+   "date": "2026-12-18",
+   "carmaker": "Winnebago Industries",
+   "part": "Cable-Fakra Z, Water Blue, Extension",
+   "units": 1568,
+   "reportFile": "RCLRPT-26V837-0494.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V837-0494.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V837",
+   "supplier": "Winnebago Motorhomes",
+   "inHouse": false
+  },
   {
    "id": "26V-824",
    "campno": "26V824000",
@@ -2264,6 +2233,32 @@
    "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V824-3325.pdf",
    "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V824",
    "supplier": "Cummins",
+   "inHouse": false
+  },
+  {
+   "id": "26V-823",
+   "campno": "26V823000",
+   "date": "2026-12-16",
+   "carmaker": "Nissan",
+   "part": "Bolt-HEX",
+   "units": 13,
+   "reportFile": "RCLRPT-26V823-2621.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V823-2621.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V823",
+   "supplier": "Nissan Motor Kyushu",
+   "inHouse": true
+  },
+  {
+   "id": "26V-820",
+   "campno": "26V820000",
+   "date": "2026-12-16",
+   "carmaker": "BMW",
+   "part": "Rear Seat Backrest Bracket Bolt",
+   "units": 97,
+   "reportFile": "RCLRPT-26V820-1358.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V820-1358.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V820",
+   "supplier": "Yanfeng",
    "inHouse": false
   },
   {
@@ -2732,45 +2727,6 @@
    "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V771-7204.pdf",
    "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V771",
    "supplier": "Ramco Engineering",
-   "inHouse": false
-  },
-  {
-   "id": "26V-770",
-   "campno": "26V770000",
-   "date": "2026-11-23",
-   "carmaker": "Mitsubishi",
-   "part": "Meter cluster",
-   "units": 244,
-   "reportFile": "RCLRPT-26V770-8110.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V770-8110.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V770",
-   "supplier": "Aumovio",
-   "inHouse": false
-  },
-  {
-   "id": "26V-767",
-   "campno": "26V767000",
-   "date": "2026-11-20",
-   "carmaker": "Blue Bird Body",
-   "part": "STEER AXLE",
-   "units": 199,
-   "reportFile": "RCLRPT-26V767-3009.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V767-3009.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V767",
-   "supplier": "Hendrickson",
-   "inHouse": false
-  },
-  {
-   "id": "26V-766",
-   "campno": "26V766000",
-   "date": "2026-11-19",
-   "carmaker": "Hyundai",
-   "part": "FLANGE BOLT, PLAIN WASHER",
-   "units": 188,
-   "reportFile": "RCLRPT-26V766-7165.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V766-7165.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V766",
-   "supplier": "Samjin Jeonggong Upper Arm & Knuckle ti",
    "inHouse": false
   }
  ]
