@@ -26,6 +26,10 @@ def test_names():
     assert names.supplier("TK Holdings Inc.") == "Takata"
 
 
+def test_misspelt_supplier():
+    assert names.supplier_key("UMOVIO Germany GmbH") == names.supplier_key("AUMOVIO Components Malaysia Sdn. Bhd.")
+
+
 def test_in_house():
     assert names.is_in_house("Ford Motor Company", "Ford Motor Company")
     assert names.is_in_house("General Motors LLC - Spring Hill", "General Motors, LLC")
@@ -204,6 +208,7 @@ def test_feed():
 
 if __name__ == "__main__":
     test_names()
+    test_misspelt_supplier()
     test_in_house()
     test_areas()
     test_exposure()

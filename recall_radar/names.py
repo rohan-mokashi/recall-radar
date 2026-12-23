@@ -77,7 +77,7 @@ GENERAL_SUPPLIER_RULES = [
     ("Suburban (Airxcel)", r"\bsuburban\b"),
     ("Bendix", r"\bbendix\b"),
     ("Weldon (Akron Brass)", r"\bweldon\b"),
-    ("Aumovio", r"\baumovio\b"),
+    ("Aumovio", r"\ba?umovio\b"),          # 26V-422 has it misspelt "UMOVIO"
     ("Vitesco Technologies", r"\bvitesco\b"),
     ("Yanfeng", r"\byanfeng\b"),
     ("OP Mobility (Plastic Omnium)", r"plastic\s*omnium|\bop mobility\b"),

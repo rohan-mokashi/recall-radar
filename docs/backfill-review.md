@@ -6,6 +6,10 @@ pulled out the named supplier. This note checks how complete and how accurate
 that history is, and what the daily agent would have sent had it been running
 over the period. Regenerate the tables with `python scripts/review_backfill.py`.
 
+**Update, 23 December 2026:** the recalls without a supplier were read again
+with an improved reader, and 65 suppliers were recovered; see section 8.
+Sections 1 to 7 keep the figures from the original review.
+
 ## Summary
 
 - **Three in four recalls name a supplier.** 2,647 of 3,502 (76%), steady at
@@ -159,8 +163,54 @@ vehicles (fire trucks, RVs, buses). The decision was to alert only for recalls o
 - A few weak matches remain where NHTSA's second level is itself broad
   ("STEERING: LINKAGES" for both steering software and a tie rod).
 
+## 8. Second reading of the blanks (23 December 2026)
+
+The daily agent marked BMW 26V-821 (`RCLRPT-26V821-3705.pdf`, 106,405 vehicles)
+as having no supplier, although the report names Visteon. Two faults in the
+reader were behind misses like this, both now fixed:
+
+- **An empty supplier block before the named one.** The form does not repeat
+  its "Component Manufacturer" heading, and the reader stopped at the first block.
+- **A stray recall number.** `pdftotext` can print the recall number from the
+  page header at the end of a form line, which hid the line from the reader.
+
+All 859 vehicle recalls without a supplier (including eight added by the daily
+agent since the backfill) were then read again:
+
+| | Recalls |
+|---|---|
+| Read again | 859 |
+| Supplier recovered | 65 (8%) |
+| of which outside suppliers | 46 |
+| Still without a supplier | 794 |
+
+- **All 65 are from 2025 and 2026**, when the form changed. The re-read found
+  nothing new in 2023 and 2024.
+- **Checked against the reports:** 66 of the 67 recovered supplier names appear
+  word for word in the "Name:" field of the cited report. In the other, 26V-775
+  (`RCLRPT-26V775-8219.pdf`), "BMW AG" is in the supplier section but the
+  label beside it depends on the version of `pdftotext`; it is in-house either way.
+- **Largest recoveries:** Denso at Toyota (25V-744, 1,024,407 vehicles),
+  Visteon at Ford (25V-540, 355,656) and Autoliv at Stellantis (26V-189, 293,264).
+- **Coverage is now 77%**: 2,739 of 3,537 recalls. By year: 77%, 75%, 78% and
+  80% for 2023 to 2026.
+- **Seven reports still have stray text in the supplier section**, but only a
+  country, an address or "N", never a company name.
+
+Names were corrected at the same time. 79 entries where a maker named itself
+(Winnebago, PACCAR, Blue Bird and others) now count as in-house; Toyota
+Boshoku and Toyoda Gosei now count as outside suppliers rather than as Toyota.
+2,057 recalls name an outside supplier, and 171 outside suppliers appear at
+two or more carmakers. Replayed over 2023 to 2026, the alert rule now gives
+340 alerts, still about 7 a month.
+
+**Known gap:** the empty-block fault could also drop a second supplier when the
+first was filled in. In a sample of 60 reports already read, one was affected
+(26V-687, a second Denso company). The 1,271 recalls from 2025 and 2026 that
+already had a supplier have not been read again.
+
 ## Next steps
 
-1. Re-check the 851 "no supplier" recalls with the page-break-safe reader.
-2. Show the history and new alerts on the website as a live feed.
+1. Done: re-check the "no supplier" recalls (section 8).
+2. Done: show the history and new alerts on the website as a live feed.
 3. Flag alerts between carmakers of the same group (Hyundai/Kia, VW/Audi/Porsche).
