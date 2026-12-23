@@ -1,13 +1,13 @@
 {
- "generated": "2026-12-22",
+ "generated": "2026-12-23",
  "minAlertUnits": 1000,
  "counts": {
   "recallsChecked": 3537,
-  "supplierNamed": 2674,
+  "supplierNamed": 2739,
   "waiting": 0,
-  "sharedSuppliers": 169,
-  "matchesLastYear": 170,
-  "alertsLastYear": 91
+  "sharedSuppliers": 171,
+  "matchesLastYear": 187,
+  "alertsLastYear": 103
  },
  "matches": [
   {
@@ -50,6 +50,81 @@
    ],
    "moreEarlier": 0,
    "earlierCarmakers": 2,
+   "sameAreaOtherPart": 0
+  },
+  {
+   "id": "26V-821",
+   "campno": "26V821000",
+   "date": "2026-12-16",
+   "carmaker": "BMW",
+   "part": "Software",
+   "units": 106405,
+   "reportFile": "RCLRPT-26V821-3705.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V821-3705.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V821",
+   "supplier": "Visteon",
+   "supplierAsWritten": "Visteon Corporation",
+   "models": "2021–2024 MINI Clubman; 2021–2024 MINI Cooper; 2021–2024 MINI Cooper Convertible; 2021–2024 MINI Cooper S +6",
+   "alerted": true,
+   "earlier": [
+    {
+     "id": "26V-653",
+     "campno": "26V653000",
+     "date": "2026-10-06",
+     "carmaker": "Ford",
+     "part": "MBR CTR FLR CS FRT OTR",
+     "units": 20266,
+     "reportFile": "RCLRPT-26V653-6110.pdf",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V653-6110.pdf",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V653"
+    },
+    {
+     "id": "26V-511",
+     "campno": "26V511000",
+     "date": "2026-08-06",
+     "carmaker": "Toyota",
+     "part": "Meter Assy, Combination",
+     "units": 508354,
+     "reportFile": "RCLRPT-26V511-8251.pdf",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V511-8251.pdf",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V511"
+    },
+    {
+     "id": "26V-184",
+     "campno": "26V184000",
+     "date": "2026-03-25",
+     "carmaker": "Volvo",
+     "part": "Instrument Cluster",
+     "units": 115,
+     "reportFile": "RCLRPT-26V184-1105.pdf",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V184-1105.pdf",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V184"
+    },
+    {
+     "id": "25V-788",
+     "campno": "25V788000",
+     "date": "2025-11-14",
+     "carmaker": "Ford",
+     "part": "Instrument Panel Cluster",
+     "units": 229609,
+     "reportFile": "RCLRPT-25V788-2581.pdf",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V788-2581.pdf",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=25V788"
+    },
+    {
+     "id": "25V-540",
+     "campno": "25V540000",
+     "date": "2025-08-22",
+     "carmaker": "Ford",
+     "part": "Instrument Panel Cluster",
+     "units": 355656,
+     "reportFile": "RCLRPT-25V540-5865.pdf",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V540-5865.pdf",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=25V540"
+    }
+   ],
+   "moreEarlier": 3,
+   "earlierCarmakers": 3,
    "sameAreaOtherPart": 0
   },
   {
@@ -322,6 +397,17 @@
      "reportFile": "RCLRPT-26V767-3009.pdf",
      "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V767-3009.pdf",
      "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V767"
+    },
+    {
+     "id": "26V-768",
+     "campno": "26V768000",
+     "date": "2026-11-20",
+     "carmaker": "Blue Bird Body",
+     "part": "STEER AXLE",
+     "units": 5454,
+     "reportFile": "RCLRPT-26V768-6236.pdf",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V768-6236.pdf",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V768"
     }
    ],
    "moreEarlier": 0,
@@ -428,6 +514,17 @@
      "reportFile": "RCLRPT-26V767-3009.pdf",
      "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V767-3009.pdf",
      "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V767"
+    },
+    {
+     "id": "26V-768",
+     "campno": "26V768000",
+     "date": "2026-11-20",
+     "carmaker": "Blue Bird Body",
+     "part": "STEER AXLE",
+     "units": 5454,
+     "reportFile": "RCLRPT-26V768-6236.pdf",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V768-6236.pdf",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V768"
     }
    ],
    "moreEarlier": 0,
@@ -1002,6 +1099,59 @@
    "alerted": false,
    "earlier": [
     {
+     "id": "26V-746",
+     "campno": "26V746000",
+     "date": "2026-11-12",
+     "carmaker": "Volvo",
+     "part": "RPL20",
+     "units": 1078,
+     "reportFile": "RCLRPT-26V746-1563.pdf",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V746-1563.pdf",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V746"
+    },
+    {
+     "id": "26V-737",
+     "campno": "26V737000",
+     "date": "2026-11-06",
+     "carmaker": "Daimler Trucks",
+     "part": "176MXL",
+     "units": 3894,
+     "reportFile": "RCLRPT-26V737-0181.pdf",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V737-0181.pdf",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V737"
+    },
+    {
+     "id": "23V-276",
+     "campno": "23V276000",
+     "date": "2023-04-18",
+     "carmaker": "Blue Bird Body",
+     "part": "Software Calibration (Cummins)",
+     "units": 419,
+     "reportFile": "RCLRPT-23V276-3231.PDF",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2023/RCLRPT-23V276-3231.PDF",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=23V276"
+    }
+   ],
+   "moreEarlier": 0,
+   "earlierCarmakers": 3,
+   "sameAreaOtherPart": 1
+  },
+  {
+   "id": "26V-746",
+   "campno": "26V746000",
+   "date": "2026-11-12",
+   "carmaker": "Volvo",
+   "part": "RPL20",
+   "units": 1078,
+   "reportFile": "RCLRPT-26V746-1563.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V746-1563.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V746",
+   "supplier": "Cummins",
+   "supplierAsWritten": "Cummins Inc",
+   "models": "2027 Volvo Vn; 2027 Volvo Vnl (4); 2027 Volvo Vnr (4)",
+   "alerted": true,
+   "earlier": [
+    {
      "id": "26V-737",
      "campno": "26V737000",
      "date": "2026-11-06",
@@ -1101,6 +1251,37 @@
    ],
    "moreEarlier": 18,
    "earlierCarmakers": 12,
+   "sameAreaOtherPart": 0
+  },
+  {
+   "id": "26V-740",
+   "campno": "26V740000",
+   "date": "2026-11-09",
+   "carmaker": "Rosenbauer America",
+   "part": "Bussmann bussbar",
+   "units": 937,
+   "reportFile": "RCLRPT-26V740-7315.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V740-7315.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V740",
+   "supplier": "Bussmann Eaton",
+   "supplierAsWritten": "Bussmann (Eaton)",
+   "models": "2021–2025 Rosenbauer Avenger; 2021–2026 Rosenbauer Commander; 2021–2026 Rosenbauer Warrior",
+   "alerted": false,
+   "earlier": [
+    {
+     "id": "26V-652",
+     "campno": "26V652000",
+     "date": "2026-10-06",
+     "carmaker": "E-One Incorporated",
+     "part": "Bussbar",
+     "units": 301,
+     "reportFile": "RCLRPT-26V652-3537.pdf",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V652-3537.pdf",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V652"
+    }
+   ],
+   "moreEarlier": 0,
+   "earlierCarmakers": 1,
    "sameAreaOtherPart": 0
   },
   {
@@ -2069,143 +2250,6 @@
    "moreEarlier": 0,
    "earlierCarmakers": 1,
    "sameAreaOtherPart": 0
-  },
-  {
-   "id": "26V-673",
-   "campno": "26V673000",
-   "date": "2026-10-14",
-   "carmaker": "Toyota",
-   "part": "Tube Sub-Assy, Fuel Tank Main",
-   "units": 105794,
-   "reportFile": "RCLRPT-26V673-0712.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V673-0712.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V673",
-   "supplier": "Usui",
-   "supplierAsWritten": "Usui Co., Ltd.",
-   "models": "2024–2027 Toyota Land Cruiser Hybrid",
-   "alerted": true,
-   "earlier": [
-    {
-     "id": "26V-232",
-     "campno": "26V232000",
-     "date": "2026-04-10",
-     "carmaker": "Kia",
-     "part": "PIPE-CROSS OVER",
-     "units": 141032,
-     "reportFile": "RCLRPT-26V232-8722.pdf",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V232-8722.pdf",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V232"
-    }
-   ],
-   "moreEarlier": 0,
-   "earlierCarmakers": 1,
-   "sameAreaOtherPart": 0
-  },
-  {
-   "id": "26V-669",
-   "campno": "26V669000",
-   "date": "2026-10-12",
-   "carmaker": "Temsa",
-   "part": "Hose, Fuel",
-   "units": 0,
-   "reportFile": "RCLRPT-26V669-4699.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V669-4699.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V669",
-   "supplier": "Cummins",
-   "supplierAsWritten": "Cummins",
-   "models": "2024–2025 Temsa Ts35",
-   "alerted": false,
-   "earlier": [
-    {
-     "id": "26V-661",
-     "campno": "26V661000",
-     "date": "2026-10-08",
-     "carmaker": "Sutphen",
-     "part": "HOSES, LINES/PIPING, AND FITTINGS",
-     "units": 410,
-     "reportFile": "RCLRPT-26V661-1621.pdf",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V661-1621.pdf",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V661"
-    },
-    {
-     "id": "26V-662",
-     "campno": "26V662000",
-     "date": "2026-10-08",
-     "carmaker": "Tiffin Motorhomes",
-     "part": "Cummins L9 Diesel Engine",
-     "units": 177,
-     "reportFile": "RCLRPT-26V662-2815.pdf",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V662-2815.pdf",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V662"
-    },
-    {
-     "id": "26V-660",
-     "campno": "26V660000",
-     "date": "2026-10-07",
-     "carmaker": "Daimler Trucks",
-     "part": "Cummins L9 Engine",
-     "units": 2456,
-     "reportFile": "RCLRPT-26V660-5512.pdf",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V660-5512.pdf",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V660"
-    },
-    {
-     "id": "25V-205",
-     "campno": "25V205000",
-     "date": "2025-04-02",
-     "carmaker": "Jayco",
-     "part": "L9 Diesel Engine",
-     "units": 34,
-     "reportFile": "RCLRPT-25V205-8292.PDF",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V205-8292.PDF",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=25V205"
-    },
-    {
-     "id": "25V-114",
-     "campno": "25V114000",
-     "date": "2025-02-21",
-     "carmaker": "Shyft Group",
-     "part": "L9 Diesel Engine",
-     "units": 85,
-     "reportFile": "RCLRPT-25V114-8493.PDF",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V114-8493.PDF",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=25V114"
-    }
-   ],
-   "moreEarlier": 12,
-   "earlierCarmakers": 11,
-   "sameAreaOtherPart": 0
-  },
-  {
-   "id": "26V-671",
-   "campno": "26V671000",
-   "date": "2026-10-09",
-   "carmaker": "Volvo",
-   "part": "Head restraint cushion",
-   "units": 9930,
-   "reportFile": "RCLRPT-26V671-9754.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V671-9754.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V671",
-   "supplier": "Magna",
-   "supplierAsWritten": "Magna Seating Baoji",
-   "models": "2025–2026 Volvo Ex30; 2026 Volvo Ex30Cc",
-   "alerted": true,
-   "earlier": [
-    {
-     "id": "23V-253",
-     "campno": "23V253000",
-     "date": "2023-04-06",
-     "carmaker": "BMW",
-     "part": "Head Restraint Guide Sleeve",
-     "units": 235,
-     "reportFile": "RCLRPT-23V253-4361.PDF",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2023/RCLRPT-23V253-4361.PDF",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=23V253"
-    }
-   ],
-   "moreEarlier": 0,
-   "earlierCarmakers": 1,
-   "sameAreaOtherPart": 2
   }
  ],
  "latest": [
@@ -2220,7 +2264,7 @@
    "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V837-0494.pdf",
    "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V837",
    "supplier": "Winnebago Motorhomes",
-   "inHouse": false
+   "inHouse": true
   },
   {
    "id": "26V-824",
@@ -2247,6 +2291,19 @@
    "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V823",
    "supplier": "Nissan Motor Kyushu",
    "inHouse": true
+  },
+  {
+   "id": "26V-821",
+   "campno": "26V821000",
+   "date": "2026-12-16",
+   "carmaker": "BMW",
+   "part": "Software",
+   "units": 106405,
+   "reportFile": "RCLRPT-26V821-3705.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V821-3705.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V821",
+   "supplier": "Visteon",
+   "inHouse": false
   },
   {
    "id": "26V-820",
@@ -2350,7 +2407,7 @@
    "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V811-1971.pdf",
    "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V811",
    "supplier": "Winnebago Motorhomes",
-   "inHouse": false
+   "inHouse": true
   },
   {
    "id": "26V-810",
@@ -2493,7 +2550,7 @@
    "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V800-3720.pdf",
    "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V800",
    "supplier": "E-ONE",
-   "inHouse": false
+   "inHouse": true
   },
   {
    "id": "26V-797",
@@ -2678,6 +2735,19 @@
    "inHouse": true
   },
   {
+   "id": "26V-775",
+   "campno": "26V775000",
+   "date": "2026-11-24",
+   "carmaker": "BMW",
+   "part": "Turbocharger",
+   "units": 3,
+   "reportFile": "RCLRPT-26V775-8219.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V775-8219.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V775",
+   "supplier": "BMW",
+   "inHouse": true
+  },
+  {
    "id": "26V-774",
    "campno": "26V774000",
    "date": "2026-11-24",
@@ -2701,32 +2771,6 @@
    "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V773-6406.pdf",
    "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V773",
    "supplier": "Mahle",
-   "inHouse": false
-  },
-  {
-   "id": "26V-772",
-   "campno": "26V772000",
-   "date": "2026-11-24",
-   "carmaker": "FCA / Stellantis",
-   "part": "ECM Software",
-   "units": 81541,
-   "reportFile": "RCLRPT-26V772-4096.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V772-4096.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V772",
-   "supplier": "Component manufactured by FCA US",
-   "inHouse": true
-  },
-  {
-   "id": "26V-771",
-   "campno": "26V771000",
-   "date": "2026-11-24",
-   "carmaker": "Tiffin Motorhomes",
-   "part": "DS MIRROR BLACK",
-   "units": 17,
-   "reportFile": "RCLRPT-26V771-7204.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V771-7204.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V771",
-   "supplier": "Ramco Engineering",
    "inHouse": false
   }
  ]
