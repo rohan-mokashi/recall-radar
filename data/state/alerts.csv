@@ -13,3 +13,6 @@ exposure:26V824000:cummins,2026-12-19,small_exposure,26V824000,Cummins,26V-797 2
 digest:2026-12-21,2026-12-21,digest,,,
 exposure:26V820000:yanfeng,2026-12-22,small_exposure,26V820000,Yanfeng,26V-394
 exposure:26V821000:visteon,2026-12-23,exposure,26V821000,Visteon,26V-653 26V-511 26V-184 25V-788 25V-540 25V-049 24V-802 23V-506
+exposure:26V826000:arc automotive,2026-12-23,small_exposure,26V826000,ARC Automotive,26V-307 17V-529
+exposure:26V828000:borgwarner,2026-12-23,small_exposure,26V828000,BorgWarner,25V-184 25V-203 25V-185
+exposure:26V831000:dana,2026-12-23,exposure,26V831000,Dana,25V-834 25V-182

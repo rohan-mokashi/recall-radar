@@ -2,14 +2,151 @@
  "generated": "2026-12-23",
  "minAlertUnits": 1000,
  "counts": {
-  "recallsChecked": 3537,
-  "supplierNamed": 2739,
+  "recallsChecked": 3545,
+  "supplierNamed": 2747,
   "waiting": 0,
   "sharedSuppliers": 171,
-  "matchesLastYear": 187,
-  "alertsLastYear": 103
+  "matchesLastYear": 191,
+  "alertsLastYear": 104
  },
  "matches": [
+  {
+   "id": "26V-831",
+   "campno": "26V831000",
+   "date": "2026-12-17",
+   "carmaker": "International Motors",
+   "part": "TPIM",
+   "units": 2510,
+   "reportFile": "RCLRPT-26V831-1239.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V831-1239.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V831",
+   "supplier": "Dana",
+   "supplierAsWritten": "Dana",
+   "models": "2022–2026 Ic Bus Evsb",
+   "alerted": true,
+   "earlier": [
+    {
+     "id": "25V-834",
+     "campno": "25V834000",
+     "date": "2025-12-02",
+     "carmaker": "Zero Motorcycles",
+     "part": "Motor Controller",
+     "units": 7,
+     "reportFile": "RCLRPT-25V834-3517.pdf",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V834-3517.pdf",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=25V834"
+    },
+    {
+     "id": "25V-182",
+     "campno": "25V182000",
+     "date": "2025-03-24",
+     "carmaker": "PACCAR Incorporated",
+     "part": "LFNA PH2 Cradle Harness",
+     "units": 211,
+     "reportFile": "RCLRPT-25V182-8756.PDF",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V182-8756.PDF",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=25V182"
+    }
+   ],
+   "moreEarlier": 0,
+   "earlierCarmakers": 2,
+   "sameAreaOtherPart": 0
+  },
+  {
+   "id": "26V-828",
+   "campno": "26V828000",
+   "date": "2026-12-17",
+   "carmaker": "Volvo",
+   "part": "AKASOL BATTERY",
+   "units": 2,
+   "reportFile": "RCLRPT-26V828-7890.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V828-7890.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V828",
+   "supplier": "BorgWarner",
+   "supplierAsWritten": "BorgWarner",
+   "models": "2024–2025 Volvo Vnre (Electric)",
+   "alerted": false,
+   "earlier": [
+    {
+     "id": "25V-184",
+     "campno": "25V184000",
+     "date": "2025-04-03",
+     "carmaker": "Nova Bus US",
+     "part": "ESS SYST BATTERY",
+     "units": 24,
+     "reportFile": "RCLRPT-25V184-8427.PDF",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V184-8427.PDF",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=25V184"
+    },
+    {
+     "id": "25V-203",
+     "campno": "25V203000",
+     "date": "2025-04-01",
+     "carmaker": "Gillig",
+     "part": "BorgWarner (Akasol) Gen3 Battery Pack",
+     "units": 27,
+     "reportFile": "RCLRPT-25V203-7288.PDF",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V203-7288.PDF",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=25V203"
+    },
+    {
+     "id": "25V-185",
+     "campno": "25V185000",
+     "date": "2025-03-25",
+     "carmaker": "Mack Trucks",
+     "part": "Battery Pack",
+     "units": 17,
+     "reportFile": "RCLRPT-25V185-7741.PDF",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V185-7741.PDF",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=25V185"
+    }
+   ],
+   "moreEarlier": 0,
+   "earlierCarmakers": 3,
+   "sameAreaOtherPart": 1
+  },
+  {
+   "id": "26V-826",
+   "campno": "26V826000",
+   "date": "2026-12-17",
+   "carmaker": "GM",
+   "part": "AIRBAG ASM-STRG WHL",
+   "units": 309,
+   "reportFile": "RCLRPT-26V826-4953.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V826-4953.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V826",
+   "supplier": "ARC Automotive",
+   "supplierAsWritten": "ARC Automotive Inc.",
+   "models": "2018 Buick Enclave; 2017–2018 Buick Lacrosse; 2014–2018 Cadillac ATS; 2014–2018 Cadillac CTS +5",
+   "alerted": false,
+   "earlier": [
+    {
+     "id": "26V-307",
+     "campno": "26V307000",
+     "date": "2026-05-14",
+     "carmaker": "Hyundai",
+     "part": "Driver’s Airbag Inflator, Dual-Stage (Elantra)",
+     "units": 3493,
+     "reportFile": "RCLRPT-26V307-7963.pdf",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V307-7963.pdf",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V307"
+    },
+    {
+     "id": "17V-529",
+     "campno": "17V529000",
+     "date": "2017-08-28",
+     "carmaker": "Ford",
+     "part": "AIR BAGS:FRONTAL:PASSENGER SIDE:INFLATOR MODULE",
+     "units": 650,
+     "reportFile": "RCLRPT-17V529-8684.pdf",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2017/RCLRPT-17V529-8684.pdf",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=17V529"
+    }
+   ],
+   "moreEarlier": 0,
+   "earlierCarmakers": 2,
+   "sameAreaOtherPart": 0
+  },
   {
    "id": "26V-824",
    "campno": "26V824000",
@@ -918,6 +1055,17 @@
      "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V742"
     },
     {
+     "id": "26V-422",
+     "campno": "26V422000",
+     "date": "2026-07-01",
+     "carmaker": "BMW",
+     "part": "Integrated Brake Module",
+     "units": 428,
+     "reportFile": "RCLRPT-26V422-8095.pdf",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V422-8095.pdf",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V422"
+    },
+    {
      "id": "25V-787",
      "campno": "25V787000",
      "date": "2025-11-14",
@@ -930,7 +1078,7 @@
     }
    ],
    "moreEarlier": 0,
-   "earlierCarmakers": 2,
+   "earlierCarmakers": 3,
    "sameAreaOtherPart": 2
   },
   {
@@ -2113,143 +2261,6 @@
    "moreEarlier": 0,
    "earlierCarmakers": 1,
    "sameAreaOtherPart": 3
-  },
-  {
-   "id": "26V-680",
-   "campno": "26V680000",
-   "date": "2026-10-16",
-   "carmaker": "Alliance RV",
-   "part": "12V Cord w/12V Plug",
-   "units": 3686,
-   "reportFile": "RCLRPT-26V680-8778.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V680-8778.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V680",
-   "supplier": "Lippert",
-   "supplierAsWritten": "Lippert Components",
-   "models": "2026–2027 Alliance RV Delta; 2025–2027 Alliance RV Valor",
-   "alerted": true,
-   "earlier": [
-    {
-     "id": "26V-183",
-     "campno": "26V183000",
-     "date": "2026-03-24",
-     "carmaker": "Storyteller Overland",
-     "part": "Capsule Entry Door",
-     "units": 74,
-     "reportFile": "RCLRPT-26V183-0482.pdf",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V183-0482.pdf",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V183"
-    }
-   ],
-   "moreEarlier": 0,
-   "earlierCarmakers": 1,
-   "sameAreaOtherPart": 1
-  },
-  {
-   "id": "26V-679",
-   "campno": "26V679000",
-   "date": "2026-10-15",
-   "carmaker": "Shyft Group",
-   "part": "Engine",
-   "units": 373,
-   "reportFile": "RCLRPT-26V679-5749.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V679-5749.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V679",
-   "supplier": "Cummins",
-   "supplierAsWritten": "Cummins, Inc.",
-   "models": "2024–2027 Spartan RV Chassis K2",
-   "alerted": false,
-   "earlier": [
-    {
-     "id": "26V-669",
-     "campno": "26V669000",
-     "date": "2026-10-12",
-     "carmaker": "Temsa",
-     "part": "Hose, Fuel",
-     "units": 0,
-     "reportFile": "RCLRPT-26V669-4699.pdf",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V669-4699.pdf",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V669"
-    },
-    {
-     "id": "26V-661",
-     "campno": "26V661000",
-     "date": "2026-10-08",
-     "carmaker": "Sutphen",
-     "part": "HOSES, LINES/PIPING, AND FITTINGS",
-     "units": 410,
-     "reportFile": "RCLRPT-26V661-1621.pdf",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V661-1621.pdf",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V661"
-    },
-    {
-     "id": "26V-662",
-     "campno": "26V662000",
-     "date": "2026-10-08",
-     "carmaker": "Tiffin Motorhomes",
-     "part": "Cummins L9 Diesel Engine",
-     "units": 177,
-     "reportFile": "RCLRPT-26V662-2815.pdf",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V662-2815.pdf",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V662"
-    },
-    {
-     "id": "26V-660",
-     "campno": "26V660000",
-     "date": "2026-10-07",
-     "carmaker": "Daimler Trucks",
-     "part": "Cummins L9 Engine",
-     "units": 2456,
-     "reportFile": "RCLRPT-26V660-5512.pdf",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V660-5512.pdf",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V660"
-    },
-    {
-     "id": "25V-205",
-     "campno": "25V205000",
-     "date": "2025-04-02",
-     "carmaker": "Jayco",
-     "part": "L9 Diesel Engine",
-     "units": 34,
-     "reportFile": "RCLRPT-25V205-8292.PDF",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V205-8292.PDF",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=25V205"
-    }
-   ],
-   "moreEarlier": 14,
-   "earlierCarmakers": 11,
-   "sameAreaOtherPart": 0
-  },
-  {
-   "id": "26V-674",
-   "campno": "26V674000",
-   "date": "2026-10-14",
-   "carmaker": "PACCAR Incorporated",
-   "part": "BELT - BUNK RESTRAINT",
-   "units": 310,
-   "reportFile": "RCLRPT-26V674-5256.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V674-5256.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V674",
-   "supplier": "IMMI",
-   "supplierAsWritten": "IMMI",
-   "models": "2027 Kenworth T680; 2027 Kenworth T880; 2027 Kenworth W900; 2027 Kenworth W990 +3",
-   "alerted": false,
-   "earlier": [
-    {
-     "id": "25V-333",
-     "campno": "25V333000",
-     "date": "2025-05-21",
-     "carmaker": "Mack Trucks",
-     "part": "Seat Belt",
-     "units": 42,
-     "reportFile": "RCLRPT-25V333-0520.pdf",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V333-0520.pdf",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=25V333"
-    }
-   ],
-   "moreEarlier": 0,
-   "earlierCarmakers": 1,
-   "sameAreaOtherPart": 0
   }
  ],
  "latest": [
@@ -2265,6 +2276,84 @@
    "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V837",
    "supplier": "Winnebago Motorhomes",
    "inHouse": true
+  },
+  {
+   "id": "26V-832",
+   "campno": "26V832000",
+   "date": "2026-12-17",
+   "carmaker": "Autocar",
+   "part": "Side Radar Dual ACX",
+   "units": 738,
+   "reportFile": "RCLRPT-26V832-0443.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V832-0443.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V832",
+   "supplier": "ZF-TRW",
+   "inHouse": false
+  },
+  {
+   "id": "26V-831",
+   "campno": "26V831000",
+   "date": "2026-12-17",
+   "carmaker": "International Motors",
+   "part": "TPIM",
+   "units": 2510,
+   "reportFile": "RCLRPT-26V831-1239.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V831-1239.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V831",
+   "supplier": "Dana",
+   "inHouse": false
+  },
+  {
+   "id": "26V-828",
+   "campno": "26V828000",
+   "date": "2026-12-17",
+   "carmaker": "Volvo",
+   "part": "AKASOL BATTERY",
+   "units": 2,
+   "reportFile": "RCLRPT-26V828-7890.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V828-7890.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V828",
+   "supplier": "BorgWarner",
+   "inHouse": false
+  },
+  {
+   "id": "26V-827",
+   "campno": "26V827000",
+   "date": "2026-12-17",
+   "carmaker": "BMW",
+   "part": "Brake Fluid Reservoir Label / Tire Pressure Label",
+   "units": 468,
+   "reportFile": "RCLRPT-26V827-6322.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V827-6322.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V827",
+   "supplier": "BMW",
+   "inHouse": true
+  },
+  {
+   "id": "26V-826",
+   "campno": "26V826000",
+   "date": "2026-12-17",
+   "carmaker": "GM",
+   "part": "AIRBAG ASM-STRG WHL",
+   "units": 309,
+   "reportFile": "RCLRPT-26V826-4953.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V826-4953.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V826",
+   "supplier": "ARC Automotive",
+   "inHouse": false
+  },
+  {
+   "id": "26V-825",
+   "campno": "26V825000",
+   "date": "2026-12-16",
+   "carmaker": "Hyundai",
+   "part": "RR LWR ARM COMPL – LH/RH",
+   "units": 14801,
+   "reportFile": "RCLRPT-26V825-2063.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V825-2063.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V825",
+   "supplier": "LMAT",
+   "inHouse": false
   },
   {
    "id": "26V-824",
@@ -2342,6 +2431,32 @@
    "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V818-4925.pdf",
    "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V818",
    "supplier": "Braun",
+   "inHouse": false
+  },
+  {
+   "id": "26V-817",
+   "campno": "26V817000",
+   "date": "2026-12-15",
+   "carmaker": "Toyota",
+   "part": "Camshaft Sub-Assy, Exhaust, RH",
+   "units": 24412,
+   "reportFile": "RCLRPT-26V817-9181.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V817-9181.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V817",
+   "supplier": "Kautex Textron CWC Division",
+   "inHouse": false
+  },
+  {
+   "id": "26V-816",
+   "campno": "26V816000",
+   "date": "2026-12-15",
+   "carmaker": "Toyota",
+   "part": "ENGINE ASSY, PARTIAL",
+   "units": 122407,
+   "reportFile": "RCLRPT-26V816-1407.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V816-1407.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V816",
+   "supplier": "TMMAL",
    "inHouse": false
   },
   {
@@ -2668,110 +2783,6 @@
    "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V782",
    "supplier": "Ford Motor",
    "inHouse": true
-  },
-  {
-   "id": "26V-781",
-   "campno": "26V781000",
-   "date": "2026-11-24",
-   "carmaker": "Ford",
-   "part": "Explorer 3.3L Engine",
-   "units": 56384,
-   "reportFile": "RCLRPT-26V781-7294.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V781-7294.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V781",
-   "supplier": "Ford Motor",
-   "inHouse": true
-  },
-  {
-   "id": "26V-780",
-   "campno": "26V780000",
-   "date": "2026-11-24",
-   "carmaker": "PACCAR Incorporated",
-   "part": "Steer arm and tie rod fasteners",
-   "units": 123,
-   "reportFile": "RCLRPT-26V780-6963.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V780-6963.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V780",
-   "supplier": "All State Fastener",
-   "inHouse": false
-  },
-  {
-   "id": "26V-778",
-   "campno": "26V778000",
-   "date": "2026-11-24",
-   "carmaker": "Ford",
-   "part": "Certification Label",
-   "units": 5115,
-   "reportFile": "RCLRPT-26V778-0845.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V778-0845.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V778",
-   "supplier": "Ford Motor",
-   "inHouse": true
-  },
-  {
-   "id": "26V-777",
-   "campno": "26V777000",
-   "date": "2026-11-24",
-   "carmaker": "Ford",
-   "part": "Instrument Panel Cluster",
-   "units": 1130,
-   "reportFile": "RCLRPT-26V777-3684.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V777-3684.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V777",
-   "supplier": "Ford Motor",
-   "inHouse": true
-  },
-  {
-   "id": "26V-776",
-   "campno": "26V776000",
-   "date": "2026-11-24",
-   "carmaker": "Ford",
-   "part": "High-Pressure Fuel Pump (HPFP)",
-   "units": 6,
-   "reportFile": "RCLRPT-26V776-8664.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V776-8664.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V776",
-   "supplier": "Ford Motor",
-   "inHouse": true
-  },
-  {
-   "id": "26V-775",
-   "campno": "26V775000",
-   "date": "2026-11-24",
-   "carmaker": "BMW",
-   "part": "Turbocharger",
-   "units": 3,
-   "reportFile": "RCLRPT-26V775-8219.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V775-8219.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V775",
-   "supplier": "BMW",
-   "inHouse": true
-  },
-  {
-   "id": "26V-774",
-   "campno": "26V774000",
-   "date": "2026-11-24",
-   "carmaker": "Ford",
-   "part": "Headlamp LH",
-   "units": 15356,
-   "reportFile": "RCLRPT-26V774-9157.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V774-9157.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V774",
-   "supplier": "North American Lighting",
-   "inHouse": false
-  },
-  {
-   "id": "26V-773",
-   "campno": "26V773000",
-   "date": "2026-11-24",
-   "carmaker": "FCA / Stellantis",
-   "part": "Fan Module",
-   "units": 88,
-   "reportFile": "RCLRPT-26V773-6406.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V773-6406.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V773",
-   "supplier": "Mahle",
-   "inHouse": false
   }
  ]
 }
