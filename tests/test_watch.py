@@ -31,6 +31,13 @@ def test_in_house():
     assert names.is_in_house("General Motors LLC - Spring Hill", "General Motors, LLC")
     assert names.is_in_house("Altec Industries", "Altec Industries, Inc.")
     assert names.is_in_house("Daimler Truck North America", "Daimler Trucks North America LLC")
+    assert names.is_in_house("Winnebago Motorhomes", "Winnebago Industries, Inc.")
+    assert names.is_in_house("Winnebago of Indiana", "Winnebago Towable")
+    assert names.is_in_house("E-ONE, Inc.", "E-One Incorporated")
+    assert names.is_in_house("PACCAR", "PACCAR Incorporated")
+    assert not names.is_in_house("Winnebago Industries", "Ford Motor Company")
+    assert not names.is_in_house("Toyota Boshoku Indiana", "Toyota Motor Engineering & Manufacturing")
+    assert not names.is_in_house("Mack Molding", "Jayco, Inc.")
     assert not names.is_in_house("Hyundai Mobis", "Hyundai Motor America")        # a supplier, not Hyundai
     assert not names.is_in_house("Mitsubishi Electric", "Mitsubishi Motors North America")
     assert not names.is_in_house("Robert Bosch LLC", "Ford Motor Company")
@@ -129,6 +136,54 @@ def test_daily_run_sends_big_recalls_and_keeps_small_ones_for_monday():
     assert "Smaller supplier matches" in digest and "26V-901" in digest
 
 
+def test_recheck_finds_missed_suppliers_and_alerts_only_for_recent_ones():
+    from datetime import date
+    from recall_radar import watch
+    history = row("24V100000", "GM", "Robert Bosch LLC", "STEERING:GEAR BOX", "2024-03-01")
+    late = row("26V900000", "Ford", "Bosch", "STEERING:GEAR BOX", "2026-12-07")     # read by the daily run
+    old = row("25V500000", "Jayco", "Bosch", "STEERING:GEAR BOX", "2025-06-01")     # read by the backfill
+    late["units"] = old["units"] = "50000"
+
+    def done(campno, d, resolved, status="no_supplier"):
+        return {"campno": campno, "report_date": d, "status": status, "resolved": resolved, "attempts": "1",
+                "note": "blank", "report_file": "RCLRPT-OLD.pdf"}
+    state = watch.State(rows=[history], alerts={}, processed={
+        "26V900000": done("26V900000", "2026-12-07", "2026-12-20"),
+        "25V500000": done("25V500000", "2025-06-01", "backfill"),
+        "25V600000": done("25V600000", "2025-07-01", "backfill"),      # still blank
+        "25V700000": done("25V700000", "2025-08-01", "backfill"),      # download fails
+        "24V100000": done("24V100000", "2024-03-01", "backfill", "supplier")})
+    camps = {c: watch.Campaign(c, "V", "X", p["report_date"].replace("-", ""), "") for c, p in state.processed.items()}
+    found = {"26V900000": late, "25V500000": old}
+    asked = []
+
+    def read(c):
+        asked.append(c.campno)
+        if c.campno == "25V700000":
+            raise OSError("network")
+        r = found.get(c.campno)
+        return ("supplier", [r], "", "RCLRPT-X.pdf") if r else ("no_supplier", [], "blank", "RCLRPT-X.pdf")
+    saved = (watch.State.load, watch.State.save, watch.download_bulk, watch.load_campaigns, watch.read_supplier)
+    try:
+        watch.State.load = classmethod(lambda cls: state)
+        watch.State.save = lambda self: None
+        watch.download_bulk = lambda *a, **k: None
+        watch.load_campaigns = lambda z: camps
+        watch.read_supplier = read
+        sent = []
+        counts = watch.run_recheck(2023, 2026, date(2026, 12, 23), sent.append, log=lambda *a: None)
+        again = watch.run_recheck(2023, 2026, date(2026, 12, 23), sent.append, log=lambda *a: None)
+    finally:
+        (watch.State.load, watch.State.save, watch.download_bulk, watch.load_campaigns, watch.read_supplier) = saved
+    assert "24V100000" not in asked                                      # already named: left alone
+    assert counts["supplier"] == 2 and counts["no_supplier"] == 1 and counts["errors"] == 1
+    assert len(sent) == 1 and "26V-900" in sent[0]                       # the old find is history, not news
+    assert state.processed["25V500000"]["status"] == "supplier"
+    assert state.processed["25V500000"]["resolved"] == "backfill"        # stays out of the weekly digest
+    assert state.processed["25V700000"]["status"] == "no_supplier"       # an error changes nothing
+    assert len(state.rows) == 3 and "supplier" not in again               # nothing added twice
+
+
 def test_feed():
     from datetime import date
     from recall_radar import watch
@@ -156,5 +211,6 @@ if __name__ == "__main__":
     test_memo_cites_sources()
     test_clean_token()
     test_feed()
+    test_recheck_finds_missed_suppliers_and_alerts_only_for_recent_ones()
     test_daily_run_sends_big_recalls_and_keeps_small_ones_for_monday()
     print("ok")

@@ -41,7 +41,7 @@ from . import names
 from .fetch import PAUSE_S, RAW, cached_report_text
 from .nhtsa_api import USER_AGENT, part573_reports, recall_record
 from .nhtsa_flat import FIELDS
-from .part573 import parse
+from .part573 import parse, unread_supplier_text
 
 ROOT = Path(__file__).resolve().parent.parent
 # RECALL_RADAR_STATE points test runs at a scratch folder, so they never mark
@@ -245,7 +245,9 @@ def read_supplier(c: Campaign, keep_pdf: bool = False) -> tuple[str, list[dict],
         if found:
             rows = [supplier_row(c, s.name, s.country, s.tier, doc) for s in found]
             return "supplier", rows, "", doc.get("fileName", "")
-    return "no_supplier", [], "supplier field left blank (or not readable by the rules)", reports[0].get("fileName", "")
+    stray = unread_supplier_text(cached_report_text(reports[0], keep_pdf=keep_pdf))
+    note = f"supplier section has text the rules could not read: {stray[:120]}" if stray else "supplier field left blank"
+    return "no_supplier", [], note, reports[0].get("fileName", "")
 
 
 def supplier_row(c: Campaign, name: str, country: str, tier: str, doc: dict) -> dict[str, str]:
@@ -482,21 +484,40 @@ def run_daily(today: date, notify: Notify, window_days: int = WAIT_DAYS,
         _mark(state, c, status, note, report_file, today)
         counts[status] += 1
         for row in rows:
-            e = find_exposure(row, state.rows)
+            e = _record_match(state, row, state.rows, today)
             state.rows.append(row)
-            key = f"exposure:{row['campno']}:{row['supplier_key']}"
-            if e and e.strong and key not in state.alerts:
-                small = int(row["units"] or 0) < MIN_ALERT_UNITS
-                if not small:
-                    found.append(e)
-                state.alerts[key] = {"key": key, "sent": today.isoformat(),
-                                     "kind": "small_exposure" if small else "exposure",
-                                     "campno": row["campno"], "supplier": row["supplier"],
-                                     "matches": " ".join(h["recall_id"] for h in e.strong[:20])}
+            if e:
+                found.append(e)
         log(f"  {recall_id(c.campno)} {names.carmaker(c.filer)}: {status}"
             + (f" ({', '.join(r['supplier'] for r in rows)})" if rows else f" ({note})" if note else ""))
         state.save()
 
+    _send_alerts(found, notify, counts)
+
+    digest_key = f"digest:{today.isoformat()}"
+    if today.weekday() == 0 and digest_key not in state.alerts:
+        notify(digest_html(state, today - timedelta(days=7), today - timedelta(days=1)))
+        state.alerts[digest_key] = {"key": digest_key, "sent": today.isoformat(), "kind": "digest"}
+        counts["digests"] += 1
+    state.save()
+    return dict(counts)
+
+
+def _record_match(state: State, row: dict[str, str], history: list[dict[str, str]], today: date) -> Exposure | None:
+    """Note a supplier match once. Returns it only if it is big enough to alert."""
+    e = find_exposure(row, history)
+    key = f"exposure:{row['campno']}:{row['supplier_key']}"
+    if not e or not e.strong or key in state.alerts:
+        return None
+    small = int(row["units"] or 0) < MIN_ALERT_UNITS
+    state.alerts[key] = {"key": key, "sent": today.isoformat(),
+                         "kind": "small_exposure" if small else "exposure",
+                         "campno": row["campno"], "supplier": row["supplier"],
+                         "matches": " ".join(h["recall_id"] for h in e.strong[:20])}
+    return None if small else e
+
+
+def _send_alerts(found: list[Exposure], notify: Notify, counts: dict[str, int]) -> None:
     # Biggest recalls first; past the cap, one message lists the rest.
     found.sort(key=lambda e: int(e.row["units"] or 0), reverse=True)
     for e in found[:MAX_ALERTS_PER_RUN]:
@@ -511,11 +532,48 @@ def run_daily(today: date, notify: Notify, window_days: int = WAIT_DAYS,
         notify("\n".join(lines))
         counts["alerts"] += len(rest)
 
-    digest_key = f"digest:{today.isoformat()}"
-    if today.weekday() == 0 and digest_key not in state.alerts:
-        notify(digest_html(state, today - timedelta(days=7), today - timedelta(days=1)))
-        state.alerts[digest_key] = {"key": digest_key, "sent": today.isoformat(), "kind": "digest"}
-        counts["digests"] += 1
+
+def run_recheck(first_year: int, last_year: int, today: date, notify: Notify, max_minutes: float = 100,
+                log=print) -> dict[str, int]:
+    """Read again the reports of vehicle recalls marked 'no supplier', after the
+    reading rules improve. Alerts only for recalls the daily run had handled;
+    finds from the backfill just complete the history. Safe to run again."""
+    state = State.load()
+    camps = load_campaigns(download_bulk())
+    todo = sorted((p for p in state.processed.values()
+                   if p["status"] == "no_supplier" and p["campno"][2:3] == "V" and p["campno"] in camps
+                   and first_year <= int(p["report_date"][:4]) <= last_year),
+                  key=lambda p: (p["report_date"], p["campno"]), reverse=True)     # newest first
+    log(f"{len(todo)} recalls without a supplier to read again ({first_year}–{last_year})")
+    stop_at = time.time() + max_minutes * 60
+    counts: dict[str, int] = defaultdict(int)
+    recent: list[dict[str, str]] = []
+    for i, p in enumerate(todo, 1):
+        if time.time() > stop_at:
+            log(f"time budget reached after {i - 1} recalls; run again to continue")
+            counts["left"] = len(todo) - i + 1
+            break
+        c = camps[p["campno"]]
+        try:
+            status, rows, note, report_file = read_supplier(c)
+        except Exception as e:  # leave the recall as it was
+            status, rows, note, report_file = "errors", [], type(e).__name__, ""
+        if status in ("supplier", "no_supplier"):
+            _mark(state, c, status, "found when read again" if rows else note, report_file, today)
+            state.rows.extend(rows)
+            if p["resolved"] != "backfill":
+                recent.extend(rows)
+        counts[status] += 1
+        if rows or note != "supplier field left blank":
+            log(f"  {recall_id(c.campno)} {names.carmaker(c.filer)}: {status} ({', '.join(r['supplier'] for r in rows) or note})")
+        if i % 25 == 0:
+            state.save()
+            log(f"  {i}/{len(todo)} done: {dict(counts)}")
+            sys.stdout.flush()
+    # Compare each recent find with earlier recalls only, as the daily run would have.
+    found = [_record_match(state, r, [h for h in state.rows if h["report_date"] <= r["report_date"]], today)
+             for r in recent]
+    _send_alerts([e for e in found if e], notify, counts)
     state.save()
     return dict(counts)
 

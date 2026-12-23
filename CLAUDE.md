@@ -40,7 +40,8 @@ in plain language and keep steps small.
   `npx.cmd vercel deploy <folder> --prod --yes` (use `npx.cmd`: PowerShell
   blocks `npx.ps1` on this machine).
 - Daily agent: `recall_radar/watch.py` (logic), `recall_radar/notify.py`
-  (Telegram), `scripts/agent.py` (`seed`, `daily [--dry-run]`, `backfill Y1 Y2`).
+  (Telegram), `scripts/agent.py` (`seed`, `daily [--dry-run]`, `backfill Y1 Y2`,
+  `recheck Y1 Y2` = read "no supplier" reports again after a rule fix, `recheck.yml`).
   Runs on GitHub Actions: `.github/workflows/daily.yml` (11:30 UTC) and
   `backfill.yml` (manual). State in `data/state/*.csv`, committed by the
   workflows. Exposure = same supplier, same kind of part (same NHTSA

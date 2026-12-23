@@ -21,12 +21,13 @@ SUPPLIER_RULES = [
     ("Autoliv", r"autoliv"),
     ("Key Safety Systems", r"key safety"),
     ("Daicel", r"daicel"),
-    ("Toyoda Gosei", r"toyoda\s*gosei"),
+    ("Toyoda Gosei", r"toyo[dt]a\s*gosei"),
 ]
 
 # Other large parts suppliers, for recalls of any component (the daily agent).
 # Kept narrow on purpose: a wrong merge would invent an exposure link.
 GENERAL_SUPPLIER_RULES = [
+    ("Toyota Boshoku", r"toyota boshoku"),          # separate listed supplier, not Toyota itself
     ("Hyundai Mobis", r"\bmobis\b"),
     ("Mitsubishi Electric", r"mitsubishi electric"),
     ("Bosch", r"\bbosch\b"),
@@ -189,11 +190,22 @@ def supplier_key(name: str) -> str:
     return " ".join(s.split()) or canonical.lower()
 
 
+# Makers whose own companies and plants are named in many ways. When the filer
+# and the "supplier" both start with the same one, the part was made in-house.
+OWN_BRANDS = re.compile(
+    r"^(aston martin|blue bird|e-one|interstate group|kawasaki|ktm|livewire|mac trailer|mack\b|mcneilus|"
+    r"midwest fire|nexus rv|oshkosh|paccar|polestar|porsche|prevost|rev r|tiffin|trail king|"
+    r"triumph motorcycles|wabash|winnebago|zeekr)", re.I)
+
+
 def is_in_house(supplier_name: str, filer: str) -> bool:
     """True when the 'supplier' is the carmaker itself (its own plant or
     division), which says nothing about other carmakers' exposure."""
     if not supplier_name:
         return False
+    ours, theirs = OWN_BRANDS.match(filer.strip()), OWN_BRANDS.match(supplier_name.strip())
+    if ours and theirs and ours.group(1).lower() == theirs.group(1).lower():
+        return True
     named = _match(supplier_name, SUPPLIER_RULES) or _match(supplier_name, GENERAL_SUPPLIER_RULES)
     if named:                       # a known supplier: in-house only if it also filed the recall
         return named == (_match(filer, SUPPLIER_RULES) or _match(filer, GENERAL_SUPPLIER_RULES))

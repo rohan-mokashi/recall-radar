@@ -58,37 +58,81 @@ def _layout_2015(text: str) -> list[Supplier]:
     with 'Name :', 'Address :', 'Country :' lines."""
     found = []
     for chunk in re.split(r"Component Manufacturer", _block(text, "Supplier Identification"))[1:]:
-        name = re.search(r"Name\s*:[ \t]*(\S.*)", chunk)
-        addr = re.search(r"Address\s*:\s*(.+?)(?=\n\s*Country\s*:|\Z)", chunk, re.S)
-        country = re.search(r"Country\s*:[ \t]*(\S.*)", chunk)
-        if name and name.group(1).strip() not in _BLANK:
-            found.append(Supplier(
-                name=name.group(1).strip(),
-                address=" ".join(addr.group(1).split()) if addr else "",
-                country=country.group(1).strip() if country else "",
-            ))
+        # One chunk can hold several suppliers; each starts at its own "Name :".
+        for part in re.split(r"^(?=[ \t]*Name\s*:)", chunk, flags=re.M):
+            name = re.search(r"Name\s*:[ \t]*(\S.*)", part)
+            addr = re.search(r"Address\s*:\s*(.+?)(?=\n\s*Country\s*:|\Z)", part, re.S)
+            country = re.search(r"Country\s*:[ \t]*(\S.*)", part)
+            if name and name.group(1).strip() not in _BLANK:
+                found.append(Supplier(
+                    name=name.group(1).strip(),
+                    address=" ".join(addr.group(1).split()) if addr else "",
+                    country=country.group(1).strip() if country else "",
+                ))
     return found
 
 
-_LAYOUT_2025 = re.compile(
-    r"^\s*Component Manufacturer\s*\n"
-    r"(?P<fields>(?:\s*(?:Tier of Supplier|Supplier Type)\s*:[^\n]*\n)*)"
-    r"\s*Name\s*:[ \t]*(?P<name>[^\n]*)",
-    re.M,
-)
+_HEADING_2025 = re.compile(r"^[ \t]*Component Manufacturer[ \t]*$", re.M)
+_END_2025 = re.compile(
+    r"^[ \t]*(Involved Components|Component Name\b|Component Manufacturer[ \t]*$|Chronology|Description of )", re.M)
+_LABEL_2025 = re.compile(
+    r"^\s*(Tier of Supplier|Supplier Type|Name|Address|Country)\s*:[ \t]*(.*?)\s*$")
+
+
+def _sections_2025(text: str) -> list[str]:
+    """The text under each 'Component Manufacturer' heading."""
+    out = []
+    for m in _HEADING_2025.finditer(text):
+        rest = text[m.end():]
+        end = _END_2025.search(rest)
+        out.append(rest[: end.start()] if end else rest[:3000])
+    return out
 
 
 def _layout_2025(text: str) -> list[Supplier]:
-    """2025+ form: 'Component Manufacturer' then optional 'Tier of Supplier:'
-    and 'Supplier Type:' lines, then 'Name: X' (sometimes left blank)."""
-    found = []
-    for m in _LAYOUT_2025.finditer(text):
-        name = m.group("name").strip()
-        if name in _BLANK or name.lower().startswith("component name"):
-            continue
-        tier = re.search(r"Tier of Supplier\s*:[ \t]*(\S[^\n]*)", m.group("fields"))
-        found.append(Supplier(name=name, tier=tier.group(1).strip() if tier else ""))
+    """2025+ form: 'Component Manufacturer', then one block per supplier
+    ('Tier of Supplier:', 'Supplier Type:', 'Name:', 'Address:', 'Country:').
+
+    The heading is not repeated for a second supplier, and a block can be
+    empty (26V-821 has an empty block, then Visteon), so every block is read.
+    Lines without a label, such as page headers, are ignored."""
+    found: list[Supplier] = []
+    for section in _sections_2025(text):
+        tier, current = "", None
+        for line in section.splitlines():
+            m = _LABEL_2025.match(line)
+            if not m:
+                continue
+            label, value = m.groups()
+            if label == "Tier of Supplier":
+                tier, current = value, None
+            elif label == "Name":
+                current = None
+                if value not in _BLANK:
+                    current = Supplier(name=value, tier=tier)
+                    if value not in [s.name for s in found]:
+                        found.append(current)
+                tier = ""
+            elif label == "Country" and current:
+                current.country = value
     return found
+
+
+def unread_supplier_text(text: str) -> str:
+    """Text in the supplier section that no rule could place. Empty when the
+    carmaker really left the section blank; otherwise worth a look."""
+    text = without_page_breaks(text)
+    stray = []
+    for section in _sections_2025(text) + [_block(text, "Supplier Identification")]:
+        for line in section.splitlines():
+            line = line.strip()
+            m = _LABEL_2025.match(line)
+            rest = m.group(2) if m else line
+            if rest in _BLANK or re.search(r"49 CFR|Part 573 Safety Recall Report|^Page \d+ of \d+$|^\d{2}[VECT]\d{3}$", rest) \
+                    or re.fullmatch(r"(Component Manufacturer|Tier of Supplier|Supplier Type|Name|Address|Country)\s*:?", rest):
+                continue
+            stray.append(line)
+    return " / ".join(stray)
 
 
 def _layout_inline(text: str) -> list[Supplier]:
@@ -111,14 +155,19 @@ _PAGE_LINES = re.compile(
 )
 
 
+# The recall number in the page header can also land at the end of a form line,
+# e.g. "Component Manufacturer            26V128".
+_STRAY_RECALL_NO = re.compile(r"[ \t]{2,}\d{2}[VECT]\d{3}[ \t]*$", re.M)
+
+
 def without_page_breaks(text: str) -> str:
-    return _PAGE_LINES.sub("", text.replace("\f", "\n"))
+    return _STRAY_RECALL_NO.sub("", _PAGE_LINES.sub("", text.replace("\f", "\n")))
 
 
 def parse(text: str) -> Part573:
     out = Part573()
-    text = without_page_breaks(text)
     m = re.search(r"NHTSA Recall No\.\s*:\s*(\S+)", text)
+    text = without_page_breaks(text)
     out.recall_no = m.group(1) if m else ""
     m = re.search(r"Manufacturer Name\s*:\s*(.+)", text)
     out.manufacturer = m.group(1).strip() if m else ""

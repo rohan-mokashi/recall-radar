@@ -1,0 +1,60 @@
+name: Re-check recalls without a supplier
+
+# Run by hand after the reading rules improve. Reads again the reports of
+# recalls marked "no supplier" and adds what it finds to data/state/. Sends an
+# alert only for recalls the daily run had handled. One request at a time.
+on:
+  workflow_dispatch:
+    inputs:
+      first_year:
+        description: First year
+        default: "2023"
+      last_year:
+        description: Last year
+        default: "2026"
+      max_minutes:
+        description: Stop after this many minutes (progress is kept)
+        default: "100"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: recall-radar-state
+  cancel-in-progress: false
+
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pdftotext
+        run: sudo apt-get update -q && sudo apt-get install -y -q poppler-utils
+      - name: Tests
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: |
+          python tests/test_watch.py
+          python tests/test_part573.py
+          python tests/test_part573_layouts.py
+      - name: Re-check
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FIRST_YEAR: ${{ inputs.first_year }}
+          LAST_YEAR: ${{ inputs.last_year }}
+          MAX_MINUTES: ${{ inputs.max_minutes }}
+        run: python -u scripts/agent.py recheck "$FIRST_YEAR" "$LAST_YEAR" --max-minutes "$MAX_MINUTES"
+      - name: Save state
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/state
+          git diff --cached --quiet || git commit -q -m "Re-check recalls without a supplier"
+          git pull -q --rebase
+          git push -q

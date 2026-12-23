@@ -4,6 +4,7 @@
     python scripts/agent.py daily --dry-run      # check new recalls, print messages
     python scripts/agent.py daily                # same, and send to Telegram
     python scripts/agent.py backfill 2023 2026   # build supplier history (sends nothing)
+    python scripts/agent.py recheck 2023 2026    # read "no supplier" reports again
     python scripts/agent.py feed --site          # rewrite the website feed (and the site's copy)
 
 Runs on GitHub Actions (.github/workflows/). State is in data/state/.
@@ -37,6 +38,11 @@ def main() -> int:
     b.add_argument("first_year", type=int)
     b.add_argument("last_year", type=int)
     b.add_argument("--max-minutes", type=float, default=330)
+    r = sub.add_parser("recheck", help="read again the reports marked 'no supplier'")
+    r.add_argument("first_year", type=int)
+    r.add_argument("last_year", type=int)
+    r.add_argument("--max-minutes", type=float, default=100)
+    r.add_argument("--dry-run", action="store_true", help="print messages instead of sending")
     f = sub.add_parser("feed", help="rewrite data/state/feed.json for the website")
     f.add_argument("--site", action="store_true", help="also copy it into site/data/ for the next build")
     args = ap.parse_args()
@@ -57,8 +63,8 @@ def main() -> int:
     if args.cmd == "seed":
         n = watch.seed_from_site(ROOT / "site" / "data" / "recall-radar.json", today)
         print(f"seeded {n} airbag recalls")
-    elif args.cmd == "daily":
-        if args.today:
+    elif args.cmd in ("daily", "recheck"):
+        if getattr(args, "today", None):
             today = date.fromisoformat(args.today)
         if args.dry_run:
             send = notify.print_message
@@ -67,10 +73,13 @@ def main() -> int:
         else:
             print("Telegram is not configured (TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID); use --dry-run")
             return 2
-        print(watch.run_daily(today, send, max_recalls=args.max))
+        if args.cmd == "daily":
+            print(watch.run_daily(today, send, max_recalls=args.max))
+        else:
+            print(watch.run_recheck(args.first_year, args.last_year, today, send, args.max_minutes))
     elif args.cmd == "backfill":
         print(watch.run_backfill(args.first_year, args.last_year, today, args.max_minutes))
-    if args.cmd in ("daily", "backfill", "feed"):
+    if args.cmd in ("daily", "backfill", "recheck", "feed"):
         path = feed.write_feed(watch.State.load(), today)
         print(f"feed written: {path}")
         if args.cmd == "feed" and args.site:
