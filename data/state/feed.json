@@ -1,9 +1,9 @@
 {
- "generated": "2026-12-23",
+ "generated": "2026-12-24",
  "minAlertUnits": 1000,
  "counts": {
-  "recallsChecked": 3545,
-  "supplierNamed": 2747,
+  "recallsChecked": 3547,
+  "supplierNamed": 2749,
   "waiting": 0,
   "sharedSuppliers": 171,
   "matchesLastYear": 191,
@@ -2278,6 +2278,19 @@
    "inHouse": true
   },
   {
+   "id": "26V-836",
+   "campno": "26V836000",
+   "date": "2026-12-18",
+   "carmaker": "Altec Industries",
+   "part": "Hose Sleeve, woven nylon",
+   "units": 176,
+   "reportFile": "RCLRPT-26V836-4571.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V836-4571.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V836",
+   "supplier": "Altec",
+   "inHouse": true
+  },
+  {
    "id": "26V-832",
    "campno": "26V832000",
    "date": "2026-12-17",
@@ -2301,6 +2314,19 @@
    "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V831-1239.pdf",
    "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V831",
    "supplier": "Dana",
+   "inHouse": false
+  },
+  {
+   "id": "26V-830",
+   "campno": "26V830000",
+   "date": "2026-12-17",
+   "carmaker": "Jaguar Land Rover",
+   "part": "Rear Toe Link",
+   "units": 15107,
+   "reportFile": "RCLRPT-26V830-8631.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V830-8631.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V830",
+   "supplier": "ZF-TRW",
    "inHouse": false
   },
   {
@@ -2757,32 +2783,6 @@
    "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V785",
    "supplier": "Destin Products",
    "inHouse": false
-  },
-  {
-   "id": "26V-784",
-   "campno": "26V784000",
-   "date": "2026-11-25",
-   "carmaker": "ZEEKR TECHNOLOGY US",
-   "part": "CHMSL",
-   "units": 2577,
-   "reportFile": "RCLRPT-26V784-2368.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V784-2368.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V784",
-   "supplier": "Zhejiang Geely Automobile",
-   "inHouse": false
-  },
-  {
-   "id": "26V-782",
-   "campno": "26V782000",
-   "date": "2026-11-24",
-   "carmaker": "Ford",
-   "part": "Catalyst Assembly",
-   "units": 704152,
-   "reportFile": "RCLRPT-26V782-9154.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V782-9154.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V782",
-   "supplier": "Ford Motor",
-   "inHouse": true
   }
  ]
 }
