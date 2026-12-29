@@ -1,15 +1,57 @@
 {
- "generated": "2026-12-28",
+ "generated": "2026-12-29",
  "minAlertUnits": 1000,
  "counts": {
-  "recallsChecked": 3547,
-  "supplierNamed": 2749,
+  "recallsChecked": 3548,
+  "supplierNamed": 2750,
   "waiting": 0,
   "sharedSuppliers": 171,
-  "matchesLastYear": 191,
-  "alertsLastYear": 104
+  "matchesLastYear": 192,
+  "alertsLastYear": 105
  },
  "matches": [
+  {
+   "id": "26V-833",
+   "campno": "26V833000",
+   "date": "2026-12-17",
+   "carmaker": "Nissan",
+   "part": "Control Assembly - AV",
+   "units": 196617,
+   "reportFile": "RCLRPT-26V833-9544.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V833-9544.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V833",
+   "supplier": "Magna",
+   "supplierAsWritten": "LG Magna e-Powertrain México, S.A. de C.",
+   "models": "2026 Nissan Kicks; 2026 Nissan Sentra",
+   "alerted": true,
+   "earlier": [
+    {
+     "id": "26V-038",
+     "campno": "26V038000",
+     "date": "2026-01-23",
+     "carmaker": "Toyota",
+     "part": "Computer, Parking Assist",
+     "units": 161268,
+     "reportFile": "RCLRPT-26V038-3798.pdf",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V038-3798.pdf",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V038"
+    },
+    {
+     "id": "25V-686",
+     "campno": "25V686000",
+     "date": "2025-10-10",
+     "carmaker": "Ford",
+     "part": "Image Processing Module Software B",
+     "units": 291901,
+     "reportFile": "RCLRPT-25V686-8702.pdf",
+     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2025/RCLRPT-25V686-8702.pdf",
+     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=25V686"
+    }
+   ],
+   "moreEarlier": 0,
+   "earlierCarmakers": 2,
+   "sameAreaOtherPart": 15
+  },
   {
    "id": "26V-831",
    "campno": "26V831000",
@@ -2230,37 +2272,6 @@
    "moreEarlier": 0,
    "earlierCarmakers": 3,
    "sameAreaOtherPart": 0
-  },
-  {
-   "id": "26V-687",
-   "campno": "26V687000",
-   "date": "2026-10-20",
-   "carmaker": "Toyota",
-   "part": "Meter Assy, Combination",
-   "units": 68356,
-   "reportFile": "RCLRPT-26V687-5877.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V687-5877.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V687",
-   "supplier": "Denso",
-   "supplierAsWritten": "Denso Manufacturing Tennessee, Inc.",
-   "models": "2022–2024 Lexus NX; 2022–2024 Lexus NX Hybrid; 2022–2024 Lexus NX Plug-In Hybrid",
-   "alerted": true,
-   "earlier": [
-    {
-     "id": "24V-725",
-     "campno": "24V725000",
-     "date": "2024-09-27",
-     "carmaker": "Ford",
-     "part": "Software for Instrument Panel Cluster (IPC)",
-     "units": 761,
-     "reportFile": "RCLRPT-24V725-8242.PDF",
-     "reportUrl": "https://static.nhtsa.gov/odi/rcl/2024/RCLRPT-24V725-8242.PDF",
-     "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=24V725"
-    }
-   ],
-   "moreEarlier": 0,
-   "earlierCarmakers": 1,
-   "sameAreaOtherPart": 3
   }
  ],
  "latest": [
@@ -2289,6 +2300,19 @@
    "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V836",
    "supplier": "Altec",
    "inHouse": true
+  },
+  {
+   "id": "26V-833",
+   "campno": "26V833000",
+   "date": "2026-12-17",
+   "carmaker": "Nissan",
+   "part": "Control Assembly - AV",
+   "units": 196617,
+   "reportFile": "RCLRPT-26V833-9544.pdf",
+   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V833-9544.pdf",
+   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V833",
+   "supplier": "Magna",
+   "inHouse": false
   },
   {
    "id": "26V-832",
@@ -2769,19 +2793,6 @@
    "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V788-8884.pdf",
    "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V788",
    "supplier": "MORryde International",
-   "inHouse": false
-  },
-  {
-   "id": "26V-785",
-   "campno": "26V785000",
-   "date": "2026-11-25",
-   "carmaker": "Grand Design RV",
-   "part": "Light Grand Design Compass Logo w/ Inverter Box",
-   "units": 19,
-   "reportFile": "RCLRPT-26V785-1342.pdf",
-   "reportUrl": "https://static.nhtsa.gov/odi/rcl/2026/RCLRPT-26V785-1342.pdf",
-   "nhtsaUrl": "https://www.nhtsa.gov/recalls?nhtsaId=26V785",
-   "supplier": "Destin Products",
    "inHouse": false
   }
  ]
